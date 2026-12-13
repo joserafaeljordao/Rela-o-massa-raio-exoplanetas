@@ -1,0 +1,30 @@
+\section{Métodos}
+\label{sec:metodos}
+
+\subsection{Descrição da amostra}
+
+A massa e o raio foram descritos nas escalas original e logarítmica por histogramas, gráficos de dispersão e medidas de posição e variabilidade. Os ICs percentis das correlações de Pearson e Spearman usaram 1.000 reamostragens com reposição por estrela, mantendo juntos os planetas de cada hospedeira. Calculou-se o desvio padrão amostral do logaritmo da massa em seis faixas de igual amplitude de $X$. Também foram descritos o número de planetas por estrela e a variação de massa e raio nos sistemas com repetição.
+
+\subsection{Modelagem e comparação}
+
+A regressão distribucional permitiu modelar a média e a dispersão residual em função do raio \citep{rigby2005}. O modelo linear na escala original serviu de referência. Nos modelos em logaritmos, $Y_{ij}=\mu(X_{ij})+b_j+\varepsilon_{ij}$, com intercepto aleatório $b_j\sim N(0,\tau^2)$ compartilhado pelos planetas da estrela $j$. Os efeitos entre estrelas foram independentes, assim como os erros condicionais ao efeito da hospedeira.
+
+Foram comparados erros normais, $t$ de Student, normais assimétricos e $t$ assimétricos. A $t$ assimétrica de Azzalini e Capitanio \citeyearpar{azzalini2003} foi centrada e parametrizada pelo desvio padrão residual $\sigma$, com graus de liberdade acima de dois. A média foi linear ou representada por spline cúbica natural não penalizada. O parâmetro de dispersão residual foi constante ou modelado, na escala logarítmica, por uma função linear ou spline de $X$. A $t$ de Student foi parametrizada por escala. Os nós internos foram posicionados em quantis de $X$ \citep{splinesR}.
+
+Os modelos foram estimados por máxima verossimilhança marginal na mesma amostra, integrando o efeito por estrela. AIC e BIC foram comparados na escala da massa, com o jacobiano para os modelos em logaritmo \citep{akaike1974,schwarz1978}. O BIC convencional usou $\Nplanetas$ objetos na penalização, também calculada com $\Nestrelas$ estrelas. Para ajustes aninhados regulares, usou-se o teste da razão de verossimilhanças (TRV), com referência qui-quadrado e nível nominal de 5\%. Mudanças de família ou de posição dos nós foram comparadas por AIC. A seleção também considerou a validade numérica e os diagnósticos.
+
+\subsection{Diagnósticos e sensibilidade}
+
+Os resíduos quantílicos do M12 foram calculados pela transformação de \citet{rosenblatt1952}, em ordem alfabética dos planetas dentro de cada estrela. O QQ normal avaliou a distribuição dos resíduos. Os gráficos em função do raio e dos valores ajustados e os resumos em oito faixas de $X$ avaliaram padrões locais.
+
+O TRV avaliou se o \textbf{intercepto aleatório por estrela} $b_j$ melhorava o ajuste. Comparou-se o M12 com um modelo que fixa a variância entre estrelas em zero ($H_0\colon \tau^2=0$) e reestima os demais parâmetros. O intercepto fixo $\beta_0$ faz parte da curva média em ambos. Como zero é o limite inferior de $\tau^2$, o valor de $p$ usou a distribuição de referência descrita por Self e Liang \citeyearpar{selfliang1987}. Separadamente, um QQ simulado avaliou os efeitos aleatórios estimados, com atenção às 70 estrelas com mais de um planeta na amostra, e uma medida de dependência avaliou a associação entre planetas da mesma estrela.
+
+Na análise de sensibilidade, acrescentou-se à curva média um efeito fixo para distinguir estrelas com um planeta registrado das que tinham mais de um. O ajuste manteve o intercepto aleatório por estrela, a família e as bases das splines. Repetiram-se os diagnósticos e compararam-se as curvas gerais, ponderando os grupos pela proporção de estrelas na amostra ($\Nunicas/\Nestrelas$ e $\Nrepetidas/\Nestrelas$). O indicador foi escolhido após o diagnóstico.
+
+\subsection{Quantis e inferência}
+
+A mediana representa a massa típica, e os percentis 10 e 90 delimitam a faixa central de 80\% das massas ajustadas a cada raio. Esses resumos da distribuição central são menos sensíveis à magnitude das massas extremas do que a média e o desvio padrão. Os quantis foram obtidos por inversão da distribuição acumulada marginal, integrando o efeito por estrela, e expressos em massas terrestres. A razão $F(R)=Q_{90}/Q_{10}$ indica quantas vezes o limite superior da faixa é maior que o inferior.
+
+Os ICs pontuais de 95\% quantificam a incerteza das estimativas sob o modelo ajustado. Foram calculados pelo método delta multivariado na escala logarítmica e transformados para a escala de apresentação, preservando a covariância entre as estimativas comparadas \citep{oehlert1992}. Os raios dos quatro contrastes exploratórios de $F(R)$ foram escolhidos após examinar as curvas. Os testes de Wald usaram Bonferroni--Holm dentro de cada modelo. Os ICs permaneceram individuais. O M02 serviu de referência gráfica nos mesmos raios do M12.
+
+Os cálculos foram realizados em R e as figuras em Python.

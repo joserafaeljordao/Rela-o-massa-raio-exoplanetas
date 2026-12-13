@@ -1,0 +1,79 @@
+\section{Additional methodological details}
+\label{sec:detalhes_metodos}
+
+\subsection{Data and descriptive analysis}
+
+To convert from Jupiter units to Earth units, we multiplied masses by 317.828 and radii by 11.209. The data extract includes discovery method, orbital and stellar properties, uncertainties, identifiers, references, and flags for provenance or limits.
+
+The threshold of $13\,M_{\mathrm J}$ identified objects for classification review. We excluded GPX-1~b \citep{benni2021gpx}, KELT-1~b \citep{beatty2014kelt}, TOI-1994~b \citep{page2024toi}, TOI-5422~b \citep{zhang2026toi}, and TOI-5882~b \citep{vowell2025tess}. We retained CoRoT-3~b and Kepler-39~b because published studies indicate uncertainty over whether these objects are giant planets or brown dwarfs \citep{deleuil2018corot,santerne2016sophie}.
+
+The histograms used 30 equal-width bins on each scale. We summarized means, standard deviations, medians, quartiles, and extremes. Pearson's correlation summarized linear association and Spearman's correlation summarized monotonic association. In six equal-width bins of $X$, we summarized the median, quartiles, and sample standard deviation of $Y$. By star, we examined the number of recorded planets, the range of radii, and the pooled within-system standard deviations of log mass and log radius.
+
+\subsection{Splines, estimation, and information criteria}
+
+The splines consist of smoothly joined cubic segments and are linear outside the boundary knots, set at the observed extremes of log radius. We varied the number of interior knots and placed them at quantiles of the predictor. For the mean and the natural logarithm of the residual standard deviation, the general form was
+\[
+ \mu(x)=\beta_0+\sum_{k=1}^{K}\beta_k B_k(x),
+ \qquad
+ \ln\sigma(x)=\gamma_0+\sum_{\ell=1}^{L}\gamma_\ell C_\ell(x).
+\]
+The coefficients act jointly through the basis functions $B_k$ and $C_\ell$. The log link keeps dispersion positive. Within each family, the asymmetry and tail parameters were common to all observations.
+
+With $p$ parameters, maximized log-likelihood $\widehat\ell$, and sample size $n$, we used $\mathrm{AIC}=-2\widehat\ell+2p$ and $\mathrm{BIC}=-2\widehat\ell+p\ln n$. Estimation in R integrated out the random effect analytically for the Gaussian models and used quadrature for the others. We also reproduced the M02 fit with \texttt{glmmTMB}. Numerical checks included gradients, Hessians, and comparisons across quadrature orders.
+
+\subsection{Marginal likelihood and conditional densities}
+\label{sec:verossimilhanca_familias}
+
+Let $y_{ij}$ be the response for planet $i$ of star $j$, with conditional location $\eta_{ij}(b)=\mu(x_{ij})+b$. M01 uses mass and radius on the original scale. The other models use their logarithms. For $J=\Nestrelas$ stars, with $n_j$ planets per star $j$, the marginal log-likelihood is
+\begin{equation}
+ \ell(\theta)=\sum_{j=1}^{J}
+ \log\!\left\{
+ \int_{-\infty}^{\infty}
+ \left[\prod_{i=1}^{n_j} f_{ij}(y_{ij}\mid b;\theta)\right]
+ \frac{1}{\tau}\phi\!\left(\frac{b}{\tau}\right)\,db
+ \right\}.
+ \label{eq:verossimilhanca_marginal}
+\end{equation}
+The vector $\theta$ contains the model parameters. For each star, we integrate the product of conditional densities over the $N(0,\tau^2)$ distribution of the shared intercept.
+
+Write $f_{ij}(y_{ij}\mid b;\theta)=h(u)/\omega$, with $u=(y_{ij}-\eta_{ij}(b))/\omega+m$. Table~\ref{tab:modelos_resultados} shows how scale varies with radius. For the standard normal, $\phi$ is the density and $\Phi$ is the CDF. For the standard $t$ with $\nu$ degrees of freedom, the corresponding functions are $t_\nu$ and $T_\nu$.
+\begin{align*}
+ \text{Normal}\qquad
+ &h(u)=\phi(u), & m&=0, & \omega&=\sigma,\\
+ \text{Student's }t\qquad
+ &h(u)=t_\nu(u), & m&=0, & \omega&=\lambda.
+\end{align*}
+In Student's $t$, $\lambda$ is the scale parameter. In the skewed families, $\alpha$ controls asymmetry and $\delta=\alpha/\sqrt{1+\alpha^2}$. For the skew-normal distribution,
+\[
+ h(u)=2\phi(u)\Phi(\alpha u),\qquad
+ m=\delta\sqrt{\frac{2}{\pi}},\qquad
+ \omega=\frac{\sigma}{\sqrt{1-m^2}}.
+\]
+For the skew-$t$ of Azzalini and Capitanio \citeyearpar{azzalini2003},
+\begin{align}
+ h(u)&=2\,t_\nu(u)\,
+ T_{\nu+1}\!\left(\alpha u\sqrt{\frac{\nu+1}{\nu+u^2}}\right),
+ \label{eq:densidade_t_assimetrica}\\
+ m&=\delta\sqrt{\frac{\nu}{\pi}}\,
+          \frac{\Gamma((\nu-1)/2)}{\Gamma(\nu/2)},\qquad
+ \omega=\frac{\sigma}{\sqrt{\nu/(\nu-2)-m^2}},\qquad \nu>2.
+ \notag
+\end{align}
+In both families, the centering term $m$ and scale adjustment $\omega$ make $\eta_{ij}(b)$ the conditional mean of log mass and $\sigma$ its residual standard deviation conditional on the host star.
+
+To compare AIC and BIC on the same scale, we applied the Jacobian of $y_{ij}=\log_{10}M_{ij}$, with $M_{ij}$ in Earth masses. For models fit to log mass, the log-likelihood on the original scale is
+\[
+ \ell_M(\theta)=\ell_{\log_{10}M}(\theta)
+ -\sum_{j=1}^{J}\sum_{i=1}^{n_j}\ln\!\left(M_{ij}\ln 10\right).
+\]
+
+\subsection{Calculation of diagnostics and graphical comparisons}
+\label{sec:diag_apendice}
+
+The quantile residual is the standard normal quantile corresponding to the cumulative probability of the observed mass. For each planet, we conditioned this probability on the previous records of the same host and integrated over the shared effect. The Q--Q plots have approximate pointwise bands. We calculated residual medians and standard deviations in eight bins defined by quantiles of $X$.
+
+For the star-level random intercept, the LRT statistic was $2(\widehat\ell_{\mathrm{M12}}-\widehat\ell_0)$, where $\widehat\ell_0$ was maximized under $\tau^2=0$. Under this hypothesis, the asymptotic reference distribution is a mixture with 50\% point mass at zero and 50\% from a $\chi^2_1$ distribution \citep{selfliang1987}.
+
+For each star, we calculated the mean and central 95\% interval of $b_j$ conditional on its planets and the fitted parameters. Preserving radii and groups, we used 199 simulations to construct the Q--Q reference for these means and another 399 to assess discrepancies. We repeated the Q--Q analysis for systems with multiple planets after centering the means. To summarize dependence, we used the products of standardized deviations for planet pairs, giving each system equal weight.
+
+For M02, the median CI accounted for covariance between the intercept and slope. The 10th and 90th percentiles came from the marginal normal distribution, whose variance sums the residual and stellar components. We converted the log-scale limits to Earth masses. For M12, we checked the CDF and its derivatives numerically.

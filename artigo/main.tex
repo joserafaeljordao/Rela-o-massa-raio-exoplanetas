@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx,pdflscape,placeins}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Relação massa-raio de exoplanetas: uma análise por regressão distribucional},pdfauthor={José Rafael Jordão}}
+\setlength{\parskip}{0.35em}
+\linespread{1.04}
+\input{tabelas/numeros_amostra}
+\title{Relação massa--raio de exoplanetas:\\uma análise por regressão distribucional}
+\author{José Rafael Jordão}
+\date{dezembro de 2026}
+\begin{document}
+\maketitle
+Eu declaro o uso de inteligência artificial para: Pesquisa bibliográfica, implementação e estimação dos modelos, confecção de gráficos e tabelas, organização do código para reprodutibilidade e revisão textual. O modelo usado foi Chat GPT/Codex 6.2 /6.1 sol.
+
+\input{secoes/00_resumo}
+% Ordem de escrita acordada: introducao e objetivos; dados; metodos;
+% resultados; discussao; conclusao; resumo e revisao final.
+% Resultados incorporados com os materiais selecionados pelo autor.
+\input{secoes/01_introducao}
+\input{secoes/01b_objetivos}
+\input{secoes/02_dados}
+\input{secoes/03_metodos}
+\begingroup
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\input{secoes/04_resultados}
+\endgroup
+\FloatBarrier
+\input{secoes/05_discussao}
+\input{secoes/06_conclusoes}
+
+\section*{Disponibilidade de dados e código}
+Os dados são do catálogo PlanetS \citep{dacePlanetS}. A pasta de entrega inclui o extrato utilizado, os scripts e os ajustes arquivados. O arquivo \texttt{README.md} descreve como reproduzir os resultados e compilar o artigo.
+\FloatBarrier
+\begingroup
+\small
+\linespread{1}\selectfont
+\bibliographystyle{apalike}
+\bibliography{referencias,referencias_metodos,referencias_discussao,referencias_classificacao}
+\endgroup
+\clearpage
+\appendix
+\input{secoes/A_complemento_tecnico}
+\clearpage
+\input{secoes/B_resultados_complementares}
+\clearpage
+\input{secoes/C_detalhes_metodos}
+\end{document}

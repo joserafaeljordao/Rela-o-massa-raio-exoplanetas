@@ -1,0 +1,2 @@
+"n_planetas","n_estrelas","n_faixas","soma_planetas","amplitude_log_raio","erro_amplitudes","metodo_quartis","DP"
+953,859,6,953,0.250931259110184,5.55111512312578e-17,"quantile type 7","sd amostral; denominador n-1"

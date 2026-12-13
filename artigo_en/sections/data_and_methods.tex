@@ -1,0 +1,39 @@
+\section{Data}
+\label{sec:dados}
+
+The PlanetS catalog, distributed by the \textit{Data \& Analysis Center for Exoplanets} (DACE), compiles published mass and radius estimates \citep{dacePlanetS,otegi2020,parc2024}. Its selection criteria include relative uncertainty thresholds of 25\% for mass and 8\% for radius \citep{parc2024}.
+
+The analysis included \Nplanetas{} objects orbiting \Nestrelas{} host stars after excluding five objects classified in the literature as brown dwarfs (Appendix~\ref{sec:detalhes_metodos}). The discovery methods were transit (925), radial velocity (27), and orbital brightness modulation (1).
+
+Planetary mass was the response, with radius as the predictor. Both measurements were positive and complete. After converting to Earth units, we defined $Y=\log_{10}(M/M_\oplus)$ and $X=\log_{10}(R/R_\oplus)$. We used the published point estimates without imputation or measurement-error modeling.
+
+\section{Methods}
+\label{sec:metodos}
+
+\subsection{Sample description}
+
+We described mass and radius on the original and logarithmic scales using histograms, scatterplots, and measures of location and variability. Percentile confidence intervals (CIs) for the Pearson and Spearman correlations used 1,000 bootstrap resamples of host stars, drawn with replacement, keeping the planets of each host together. We computed the sample standard deviation of log mass in six equal-width bins of $X$. We also summarized the number of planets per star and within-system variation in mass and radius for hosts with multiple recorded planets.
+
+\subsection{Model fitting and comparison}
+
+Distributional regression modeled the mean and residual dispersion as functions of radius \citep{rigby2005}. A linear model on the original scale served as a reference. On the logarithmic scale, $Y_{ij}=\mu(X_{ij})+b_j+\varepsilon_{ij}$, where $b_j\sim N(0,\tau^2)$ is the random intercept shared by the planets of star $j$. The stellar effects were independent across stars. The errors were independent conditional on the host-star effect.
+
+We compared normal, Student's $t$, skew-normal, and skew-$t$ errors. We centered the skew-$t$ distribution of Azzalini and Capitanio \citeyearpar{azzalini2003} and parameterized it by the residual standard deviation $\sigma$, with more than two degrees of freedom. We modeled the mean as a linear function or an unpenalized natural cubic spline. The residual dispersion parameter was either constant or modeled on the log scale as a linear or spline function of $X$. We parameterized Student's $t$ by its scale. Interior knots were placed at quantiles of $X$ \citep{splinesR}.
+
+We fit all models to the same sample by maximum marginal likelihood, integrating over the star-level effect. We compared AIC and BIC on the mass scale, using the Jacobian for models fit to log mass \citep{akaike1974,schwarz1978}. The conventional BIC penalty used $\Nplanetas$ objects, and we also calculated it using $\Nestrelas$ stars. For regular nested models, we used likelihood-ratio tests (LRTs) with a chi-square reference distribution and a nominal 5\% level. We used AIC to compare distribution families or knot placements. Model selection also considered numerical checks and diagnostics.
+
+\subsection{Diagnostics and sensitivity analysis}
+
+We used the \citet{rosenblatt1952} transformation to calculate quantile residuals for M12, ordering planets alphabetically within each star. A normal Q--Q plot assessed the residual distribution. Plots against radius and fitted values, together with summaries in eight bins of $X$, assessed local patterns.
+
+An LRT assessed whether the \textbf{star-level random intercept} $b_j$ improved the fit. We compared M12 with a model that fixed the between-star variance at zero ($H_0\colon\tau^2=0$) and reestimated the other parameters. Both mean functions included the fixed intercept $\beta_0$. Because zero is on the boundary for $\tau^2$, we calculated the $p$-value using the reference distribution described by Self and Liang \citeyearpar{selfliang1987}. A separate simulation-based Q--Q plot assessed the estimated random effects, with particular attention to the 70 stars with multiple planets in the sample. A dependence statistic assessed the association between planets of the same star.
+
+For the sensitivity analysis, we added a fixed effect to the mean function to distinguish stars with one recorded planet from stars with more than one. We retained the star-level random intercept, the error distribution, and the spline bases. We repeated the diagnostics and compared the overall curves, weighting the two groups by their shares of stars in the sample ($\Nunicas/\Nestrelas$ and $\Nrepetidas/\Nestrelas$). We selected the indicator after examining the diagnostics.
+
+\subsection{Quantiles and inference}
+
+The median represents typical mass. The 10th and 90th percentiles define the central 80\% range of fitted masses at each radius. These summaries are less sensitive to the magnitude of extreme masses than the mean and standard deviation. We obtained the quantiles by inverting the marginal cumulative distribution function after integrating over the star-level effect, and reported them in Earth masses. The ratio $F(R)=Q_{90}/Q_{10}$ gives the upper endpoint of the range as a multiple of the lower endpoint.
+
+Pointwise 95\% CIs quantify uncertainty in estimates under the fitted model. We used the multivariate delta method on the log scale and back-transformed the limits, accounting for covariance between estimates in each comparison \citep{oehlert1992}. We selected the radii for four exploratory contrasts of $F(R)$ after inspecting the curves. We used the Holm--Bonferroni adjustment for the Wald tests within each model and reported individual CIs. For graphical comparison, we evaluated M02 at the same radii as M12.
+
+We performed the calculations in R and produced the figures in Python.

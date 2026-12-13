@@ -1,0 +1,170 @@
+\section{Results}
+\label{sec:resultados}
+
+\subsection{Distributions, mass--radius relation, and system structure}
+
+\noindent\begin{minipage}{\linewidth}
+Masses ranged from $0.33$ to $6{,}747.49\,M_\oplus$, and radii from $0.69$ to $22.26\,R_\oplus$. The relation was curved, with dispersion varying across the sample (Figure~\ref{fig:massa_raio_descritiva}). On the original scale, planets of similar radius spanned a wide range of masses. The logarithmic transformation revealed a clearer positive association, with a change in pattern between smaller and larger planets.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/F01_massa_raio_descritiva.png}
+\caption{Observed mass--radius relation on the original and logarithmic scales. Each point represents a planet. Green points identify stars with two or more planets in the sample, and gray points identify stars with one observation.}
+\label{fig:massa_raio_descritiva}
+\end{figure}
+\end{minipage}
+
+Pearson's correlation increased from $0.365$ on the original scale to $0.907$ on the log scale. Spearman's correlation was $0.792$ (Table~\ref{tab:correlacoes_resultados}), indicating a positive monotonic association. These coefficients summarize the overall association and do not capture the curvature or local changes in dispersion.
+
+\input{tables/resultados_correlacoes}
+
+Of the \Nestrelas{} stars, \Nunicas{} (91.9\%) had one planet in the sample. The 70 stars with more than one record accounted for 164 planets (17.2\% of the sample).
+
+\noindent\begin{minipage}{\linewidth}
+On the original scale, mass was strongly right-skewed. The first bin, extending to about $225\,M_\oplus$, contained 588 of the 953 objects. Taking logs spread the observations across more bins. On the original scale, radii were concentrated around 2 to $3\,R_\oplus$ and 11 to $13\,R_\oplus$ (Figure~\ref{fig:histogramas_massa_raio}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/F07_histogramas_massa_raio.png}
+\caption{Observed distributions of mass and radius for 953 objects on the original scale (top) and the base-10 logarithmic scale (bottom). Each panel uses 30 equal-width bins on its horizontal scale. The vertical axis shows the number of planets per bin.}
+\label{fig:histogramas_massa_raio}
+\end{figure}
+\end{minipage}
+
+\subsection{Model comparison and selection}
+
+Table~\ref{tab:modelos_resultados} groups the 12 models by their residual dispersion structure. Among models with constant residual dispersion, AIC decreased after moving to the log--log scale (M01--M02) and allowing curvature in the mean (M02--M04). The LRT supported including a two-knot spline (M02--M03, $\chi^2_2=94.00$, $p<0.001$).
+
+Modeling the residual standard deviation of log mass as a function of radius improved the fit with a linear mean (M02--M05, $\chi^2_1=149.13$, $p<0.001$) and with a two-knot mean spline (M03--M06, $\chi^2_1=94.37$, $p<0.001$). With the same mean and residual dispersion structures, the skew-$t$ had the lowest AIC (M07--M10). In this family, using a spline for $\ln\sigma$ also improved the fit (M10--M11, $\chi^2_3=30.76$, $p<0.001$).
+
+M12 had the lowest AIC and BIC. Its four-knot mean spline reduced AIC by 69.84 points relative to M11. Because knot positions differed, we used information criteria for this comparison. M12 remained the preferred model when BIC used the number of stars.
+
+\input{tables/resultados_modelos}
+
+\subsection{Specification and interpretation of the selected model}
+\label{sec:modelo_final}
+
+The selected model describes log mass as
+\begin{align}
+Y_{ij}&=\mu(X_{ij})+b_j+\sigma(X_{ij})Z_{ij},
+&b_j&\sim N(0,\tau^2),\label{eq:modelo_final}\\
+\mu(x)&=\beta_0+\sum_{k=1}^{5}\beta_k B_k(x),\label{eq:media_final}\\
+\ln\sigma(x)&=\gamma_0+\gamma_1(x-c)+\sum_{r=1}^{3}\delta_r U_r(x),
+&c&=1.04957.\label{eq:dispersao_final}
+\end{align}
+The variables $Y$ and $X$ are the logarithms of mass and radius in Earth units. The error $Z_{ij}$ follows a centered and standardized skew-$t$ distribution with mean zero and variance one. Thus, $\mu(x)$ is the marginal mean of $Y$, and $\sigma(x)$ is the residual standard deviation of $Y$ conditional on the host star. The marginal variance of $Y$ at each radius is $\tau^2+\sigma^2(x)$.
+
+M12 uses unpenalized natural splines with four interior knots in $\mu(x)$ and three in $\ln\sigma(x)$, for a total of 14 parameters. On the $Y$ scale, the between-star standard deviation was $\widehat\tau=0.111$ (95\% CI $0.090$ to $0.138$). In Earth masses, the M12 distribution has an infinite mean and finite quantiles.
+
+Table~\ref{tab:quantis_M14} presents the median and the 10th and 90th percentiles. At $10\,R_\oplus$, the median was $169.20\,M_\oplus$ (95\% CI $151.86$ to $188.53\,M_\oplus$). The central 80\% of fitted masses at that radius ranged from $62.88$ to $615.83\,M_\oplus$. The CI describes the precision of the estimated median. The fitted range describes mass variability among planets of the same radius.
+
+The median at $2\,R_\oplus$ was $5.09$ times the estimate at $1\,R_\oplus$ (95\% CI $4.42$ to $5.86$). The median at $10\,R_\oplus$ was $8.71$ times the estimate at $5\,R_\oplus$ (95\% CI $7.60$ to $9.98$). The residual pattern below $1.5\,R_\oplus$ warrants caution in interpreting the comparison involving $1\,R_\oplus$.
+
+\noindent\begin{minipage}{\linewidth}
+Figure~\ref{fig:resultado_final} shows the median mass and the central range of masses across radii.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\linewidth,height=0.44\textheight,keepaspectratio]{figures/R01_quantis_marginais_M14.png}
+\caption{Marginal mass distribution for M12. The blue band is the pointwise 95\% CI for the median. The orange band spans the central 80\% of fitted masses at each radius. Both axes use logarithmic scales in Earth units.}
+\label{fig:resultado_final}
+\end{figure}
+\end{minipage}
+
+\input{tables/resultados_quantis_M14}
+\FloatBarrier
+
+\noindent\begin{minipage}{\linewidth}
+\subsection{Relative width of the central mass range}
+\label{sec:largura_relativa}
+
+Figure~\ref{fig:razao_quantis_IC} shows how $F(R)=Q_{90}/Q_{10}$ varies with radius. Among the highlighted radii, the ratio was highest at $12\,R_\oplus$, where the 90th percentile was about ten times the 10th percentile.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth,height=0.27\textheight,keepaspectratio]{figures/A03_razao_quantis_M14.png}
+\caption{Marginal $Q_{90}/Q_{10}$ ratio for M12. The band is the pointwise 95\% CI for the ratio. Points mark $1$, $6$, $12$, and $15\,R_\oplus$.}
+\label{fig:razao_quantis_IC}
+\end{figure}
+
+Table~\ref{tab:razao_quant_M14} reports the ratio and its CI at each highlighted radius. Table~\ref{tab:contrastes_razao_M14} compares the ratios directly. From $12$ to $15\,R_\oplus$, the ratio fell by about 24\% (individual 95\% CI for the decline, 10\% to 36\%). The contrasts are exploratory because the radii were selected after inspecting the curves.
+
+\input{tables/razao_quantis_M14}
+\end{minipage}
+
+\subsection{Comparison with the linear normal model}
+\label{sec:comparacao_normal_linear}
+
+\noindent\begin{minipage}{\linewidth}
+Figure~\ref{fig:comparacao_M02_M14} compares the two models' medians and CIs on the top row and their central mass ranges on the bottom row.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.57\textheight,keepaspectratio]{figures/comparacao_curvas_M02_M14.png}
+\caption{Fitted marginal mass distributions for M02 (left) and M12 (right). Top panels show medians and pointwise 95\% CIs. Bottom panels show the central 80\% mass ranges and the same observed planets in gray.}
+\label{fig:comparacao_M02_M14}
+\end{figure}
+\end{minipage}
+
+The difference between median estimates from the log--log linear normal model (M02) and M12 depends on radius. At $5\,R_\oplus$, for example, the estimated median mass was $41.4\,M_\oplus$ in M02 and $19.4\,M_\oplus$ in M12. At the largest observed radii, the M02 median continued to increase, whereas the M12 median decreased. Even with narrow CIs, the models can indicate quite different typical masses at the same radius.
+
+The central 80\% mass ranges also differed. In M02, the 90th percentile was about 8.9 times the 10th percentile at any radius. In relative terms, M02 gave a wider range at small radii and a narrower range at $12\,R_\oplus$ than M12. The comparison at $1\,R_\oplus$ warrants caution because the M12 diagnostics indicated a departure from the fit below $1.5\,R_\oplus$.
+
+\subsection{Residual diagnostics for the selected model}
+
+\noindent\begin{minipage}{\linewidth}
+Figure~\ref{fig:diagnosticos_finais} presents the M12 quantile residual plots.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{figures/D01_painel_residuos_modelo_final.png}
+\caption{Diagnostics for the final model. Quantile residuals were calculated sequentially within each star. (A) Normal Q--Q plot with an approximate pointwise 95\% reference band. (B) Histogram and standard normal density. (C) Residuals versus the fitted mean log mass. (D) Residuals versus log radius. (E) Residual means and medians in eight bins defined by log-radius quantiles. (F) Standard deviations in the same bins. In C and D, green identifies planets of stars with multiple observations, and gray identifies stars with one observation. Reference values are zero for location and one for standard deviation.}
+\label{fig:diagnosticos_finais}
+\end{figure}
+\end{minipage}
+
+The quantile residuals had a mean of $-0.020$, a standard deviation of $1.003$, skewness of $-0.005$, and excess kurtosis of $0.062$. The Q--Q plot and histogram were close to the standard normal reference overall. Two observations had absolute residuals greater than three, and the extremes were $-3.369$ and $3.812$.
+
+Across the eight log-radius quantile bins, residual standard deviations ranged from $0.923$ to $1.164$, and medians from $-0.140$ to $0.133$. For the 49 planets below $1.5\,R_\oplus$, the quantile residuals had a mean of $-0.222$, a median of $-0.282$, and a standard deviation of $0.826$. The predominance of negative residuals suggests that the model overestimates typical mass in this region.
+
+\subsection{Diagnostics for the star-level random intercept}
+\label{sec:diagnostico_estrela}
+
+\noindent\begin{minipage}{\linewidth}
+Figure~\ref{fig:diagnostico_estrela} shows the Q--Q plots, star-level estimates, and predicted correlation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio]{figures/painel_efeito_estrela_M14.png}
+\caption{Diagnostics for the M12 star-level random intercept. The Q--Q plots compare random-effect estimates with a simulated reference for all stars (A) and for stars with multiple recorded planets (B). The individual conditional intervals in C are for the 70 stars with multiple planets. Panel D shows the predicted correlation between the log masses of two planets of the same radius orbiting the same star.}
+\label{fig:diagnostico_estrela}
+\end{figure}
+\end{minipage}
+
+With a star-level random intercept, M12 had a log-likelihood of $-146.67$ on the log-mass scale. Fixing $\tau^2=0$ and reestimating the other parameters reduced it to $-163.31$. The LRT statistic was 33.29 (asymptotic $p=4.0\times10^{-9}$), favoring the fit that allows between-star variation.
+
+The Q--Q plot of estimated random intercepts was close to the simulated reference across all \Nestrelas{} stars ($p=0.850$). For the 70 stars with multiple recorded planets, the estimated intercepts were below the reference ($p=0.0025$). Centering the observed and simulated effects reduced this discrepancy ($p=0.215$), suggesting a difference in location for this group.
+
+The within-system dependence statistic was consistent with the simulated reference ($p=0.145$). The predicted log-mass correlation for two planets of the same radius around the same star was 0.63 at $1\,R_\oplus$ and 0.08 at $10\,R_\oplus$. The residual standard deviation varies with radius, while the between-star standard deviation is constant. The residual pattern at the smallest radii warrants caution when interpreting the estimate at $1\,R_\oplus$.
+
+\subsection{Sensitivity to recorded multiplicity}
+\label{sec:sensibilidade_multiplicidade}
+
+\noindent\begin{minipage}{\linewidth}
+Figure~\ref{fig:sensibilidade_multiplicidade} compares the fitted median and $Q_{90}/Q_{10}$ ratio with and without the multiplicity indicator.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth,height=0.51\textheight,keepaspectratio]{figures/curvas_sensibilidade_indicador.png}
+\caption{Marginal median (A) and $Q_{90}/Q_{10}$ ratio (B) for M12 and the model with the indicator, standardized to the proportion of stars with multiple recorded planets. Bands are pointwise 95\% CIs. Points mark the radii used in exploratory contrasts.}
+\label{fig:sensibilidade_multiplicidade}
+\end{figure}
+\end{minipage}
+
+With the indicator, the estimated median mass at a given radius was 22\% lower for planets of stars with multiple recorded planets (95\% CI for the reduction, 14\% to 29\%). AIC fell by 23.3 points. In the group with multiple recorded planets, the median quantile residual changed from $-0.304$ to $-0.014$, and the Q--Q plot of estimated random intercepts was closer to the simulated reference ($p=0.555$). The residual departure below $1.5\,R_\oplus$ decreased but persisted. The group difference describes an association with multiplicity as recorded in the sample.
+
+After standardizing by star, the median curve remained close to that of M12. At $5\,R_\oplus$, the estimated median changed from 19.4 to $21.1\,M_\oplus$. At $10\,R_\oplus$, it changed from 169.2 to $168.0\,M_\oplus$. In both fits, $Q_{90}/Q_{10}$ was higher at $12\,R_\oplus$ than at the other radii compared.
+
+The contrast between 6 and $15\,R_\oplus$ was sensitive to model specification. With the indicator, the ratio at $15\,R_\oplus$ was 1.45 times the ratio at $6\,R_\oplus$ (individual 95\% CI 1.02 to 2.06). The adjusted $p$-value changed from 0.175 in M12 to 0.040 with the indicator. This comparison is exploratory and warrants caution because the observed radii in the group with multiple recorded planets extend to about $13\,R_\oplus$.
+
+Appendices~\ref{sec:complemento_tecnico}, \ref{sec:resultados_complementares}, and~\ref{sec:detalhes_metodos} provide the M12 parameters and quantile CIs, descriptive summaries by star and radius bin, and further details on estimation and diagnostics, respectively.

@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx,pdflscape,placeins}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The mass-radius relation of exoplanets: a distributional regression analysis},pdfauthor={José Rafael Jordão}}
+\setlength{\parskip}{0.35em}
+\linespread{1.04}
+\input{../artigo/tabelas/numeros_amostra}
+\title{The mass--radius relation of exoplanets:\\a distributional regression analysis}
+\author{José Rafael Jordão}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+I declare that I used artificial intelligence for literature research, model implementation and estimation, preparation of figures and tables, organization of code for reproducibility, and editing of the manuscript. The tools used were ChatGPT/Codex 6.2 / 6.1 Sol.
+
+\input{sections/abstract_and_introduction}
+\input{sections/data_and_methods}
+\begingroup
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\input{sections/results}
+\endgroup
+\FloatBarrier
+\input{sections/discussion_and_conclusions}
+
+\section*{Data and code availability}
+The data come from the PlanetS catalog \citep{dacePlanetS}. The project includes the data extract used in the analysis, the scripts, and the archived model fits. The \texttt{README.md} file describes how to reproduce the results and compile the article.
+\FloatBarrier
+\begingroup
+\small
+\linespread{1}\selectfont
+\bibliographystyle{apalike}
+\bibliography{references}
+\endgroup
+\clearpage
+\appendix
+\input{sections/technical_details}
+\clearpage
+\input{sections/supplementary_results}
+\clearpage
+\input{sections/additional_methods}
+\end{document}

@@ -1,0 +1,79 @@
+\section{Detalhes dos procedimentos}
+\label{sec:detalhes_metodos}
+
+\subsection{Dados e análise descritiva}
+
+Para converter as unidades de Júpiter em unidades terrestres, multiplicaram-se as massas por 317,828 e os raios por 11,209. O extrato inclui método de descoberta, propriedades orbitais e estelares, incertezas, identificadores, referências e indicadores de proveniência ou de limite.
+
+O valor de $13\,M_{\mathrm J}$ serviu para identificar registros que exigiam revisão da classificação. As exclusões foram GPX-1~b \citep{benni2021gpx}, KELT-1~b \citep{beatty2014kelt}, TOI-1994~b \citep{page2024toi}, TOI-5422~b \citep{zhang2026toi} e TOI-5882~b \citep{vowell2025tess}. CoRoT-3~b e Kepler-39~b permaneceram na amostra porque os estudos apontam incerteza na distinção entre planeta gigante e anã marrom nesses casos \citep{deleuil2018corot,santerne2016sophie}.
+
+Os histogramas usaram 30 classes de igual amplitude em cada escala. A descrição incluiu média, desvio padrão, mediana, quartis e extremos. Pearson resumiu a associação linear, e Spearman, a monotônica. Nas seis faixas de igual amplitude de $X$, resumiram-se a mediana, os quartis e o desvio padrão amostral de $Y$. Por estrela, examinaram-se número de planetas registrados, amplitude dos raios e desvio padrão intrassistema agrupado dos logaritmos de massa e raio.
+
+\subsection{Splines, estimação e critérios de informação}
+
+As splines foram construídas por trechos cúbicos suaves e são lineares além dos limites externos, que correspondem aos extremos observados do logaritmo do raio. Variou-se o número de nós internos, com posições dadas por quantis do preditor. Para a média e para o logaritmo natural do desvio padrão residual, a forma geral foi
+\[
+ \mu(x)=\beta_0+\sum_{k=1}^{K}\beta_k B_k(x),
+ \qquad
+ \ln\sigma(x)=\gamma_0+\sum_{\ell=1}^{L}\gamma_\ell C_\ell(x).
+\]
+Os coeficientes atuam conjuntamente por meio das bases $B_k$ e $C_\ell$. A ligação logarítmica mantém a dispersão positiva. Os parâmetros de assimetria e caudas foram comuns às observações dentro de cada família.
+
+Com $p$ parâmetros, log-verossimilhança maximizada $\widehat\ell$ e tamanho $n$, usaram-se $\mathrm{AIC}=-2\widehat\ell+2p$ e $\mathrm{BIC}=-2\widehat\ell+p\ln n$. A estimação em R integrou analiticamente o efeito aleatório nos modelos gaussianos e usou quadratura nos demais. O ajuste M02 também foi reproduzido com \texttt{glmmTMB}. As verificações incluíram gradientes, Hessianas e comparação entre ordens de quadratura.
+
+\subsection{Verossimilhança marginal e densidades condicionais}
+\label{sec:verossimilhanca_familias}
+
+Seja $y_{ij}$ a resposta do planeta $i$ da estrela $j$, e $\eta_{ij}(b)=\mu(x_{ij})+b$ sua localização condicional. O M01 usa massa e raio na escala original. Os demais modelos usam seus logaritmos. Para $J=\Nestrelas$ estrelas, com $n_j$ planetas na estrela $j$, a log-verossimilhança marginal é
+\begin{equation}
+ \ell(\theta)=\sum_{j=1}^{J}
+ \log\!\left\{
+ \int_{-\infty}^{\infty}
+ \left[\prod_{i=1}^{n_j} f_{ij}(y_{ij}\mid b;\theta)\right]
+ \frac{1}{\tau}\phi\!\left(\frac{b}{\tau}\right)\,db
+ \right\}.
+ \label{eq:verossimilhanca_marginal}
+\end{equation}
+O vetor $\theta$ reúne os parâmetros do modelo. Para cada estrela, o produto das densidades condicionais é integrado sob a distribuição $N(0,\tau^2)$ do intercepto compartilhado.
+
+Escreve-se $f_{ij}(y_{ij}\mid b;\theta)=h(u)/\omega$, com $u=(y_{ij}-\eta_{ij}(b))/\omega+m$. A Tabela~\ref{tab:modelos_resultados} mostra como a escala varia com o raio. Para a normal padrão, $\phi$ é a densidade e $\Phi$ é a distribuição acumulada. Para a $t$ padrão com $\nu$ graus de liberdade, as funções são $t_\nu$ e $T_\nu$.
+\begin{align*}
+ \text{Normal}\qquad
+ &h(u)=\phi(u), & m&=0, & \omega&=\sigma,\\
+ \text{$t$ de Student}\qquad
+ &h(u)=t_\nu(u), & m&=0, & \omega&=\lambda.
+\end{align*}
+Na $t$ de Student, $\lambda$ é o parâmetro de escala. Nas famílias assimétricas, $\alpha$ controla a assimetria e $\delta=\alpha/\sqrt{1+\alpha^2}$. Para a normal assimétrica,
+\[
+ h(u)=2\phi(u)\Phi(\alpha u),\qquad
+ m=\delta\sqrt{\frac{2}{\pi}},\qquad
+ \omega=\frac{\sigma}{\sqrt{1-m^2}}.
+\]
+Para a $t$ assimétrica de Azzalini e Capitanio \citeyearpar{azzalini2003},
+\begin{align}
+ h(u)&=2\,t_\nu(u)\,
+ T_{\nu+1}\!\left(\alpha u\sqrt{\frac{\nu+1}{\nu+u^2}}\right),
+ \label{eq:densidade_t_assimetrica}\\
+ m&=\delta\sqrt{\frac{\nu}{\pi}}\,
+          \frac{\Gamma((\nu-1)/2)}{\Gamma(\nu/2)},\qquad
+ \omega=\frac{\sigma}{\sqrt{\nu/(\nu-2)-m^2}},\qquad \nu>2.
+ \notag
+\end{align}
+Nessas duas famílias, a centragem por $m$ e o ajuste de $\omega$ fazem de $\eta_{ij}(b)$ a média condicional do logaritmo da massa e de $\sigma$ seu desvio padrão residual condicional à estrela.
+
+Para comparar o AIC e o BIC dos modelos na mesma escala, aplicou-se o jacobiano de $y_{ij}=\log_{10}M_{ij}$, com $M_{ij}$ em massas terrestres. A log-verossimilhança na escala original para os ajustes em logaritmo é
+\[
+ \ell_M(\theta)=\ell_{\log_{10}M}(\theta)
+ -\sum_{j=1}^{J}\sum_{i=1}^{n_j}\ln\!\left(M_{ij}\ln 10\right).
+\]
+
+\subsection{Cálculo dos diagnósticos e da comparação gráfica}
+\label{sec:diag_apendice}
+
+O resíduo quantílico é o quantil normal padrão correspondente à probabilidade acumulada da massa observada. Para cada planeta, essa probabilidade foi condicionada aos registros anteriores da mesma hospedeira, integrando o efeito compartilhado. Os QQs têm faixas pontuais aproximadas. Calcularam-se a mediana e o desvio padrão dos resíduos em oito faixas por quantis de $X$.
+
+Para testar o intercepto aleatório por estrela, calculou-se o TRV como $2(\widehat\ell_{\mathrm{M12}}-\widehat\ell_0)$, com $\widehat\ell_0$ maximizada sob $\tau^2=0$. Sob essa hipótese, a distribuição assintótica de referência é uma mistura com 50\% de probabilidade concentrada em zero e 50\% de uma distribuição $\chi^2_1$ \citep{selfliang1987}.
+
+Para cada estrela, calcularam-se a média e a faixa central de 95\% de $b_j$ condicionadas a seus planetas e aos parâmetros ajustados. Preservando os raios e grupos, usaram-se 199 simulações como referência do QQ dessas médias e outras 399 para avaliar as discrepâncias. Repetiu-se o QQ dos sistemas com mais de um planeta após centralizar as médias. A dependência foi resumida pelos produtos dos desvios padronizados de pares, com peso igual por sistema.
+
+No M02, o IC da mediana usou a covariância do intercepto e da inclinação. Os percentis 10 e 90 vieram da normal marginal, com variância residual mais estelar. Os limites na escala logarítmica foram convertidos para massas terrestres. Para o M12, conferiram-se numericamente a distribuição acumulada e suas derivadas.

@@ -1,0 +1,38 @@
+\begin{table}[!htb]
+\centering\small
+\caption{Comparison of the 12 models fitted by maximum marginal likelihood.}
+\label{tab:modelos_resultados}
+\begin{minipage}{\linewidth}\footnotesize
+$M$ and $R$ denote mass and radius in Earth units. $Y=\log_{10}M$ and $X=\log_{10}R$.
+\end{minipage}
+\par\smallskip
+\setlength{\tabcolsep}{1.9pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{2.05cm}cllrrrr@{}}
+\toprule
+Model & Family & Resp. & Mean & Residual dispersion & $p$ & $\widehat\ell$ & AIC & BIC \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Constant dispersion}} \\[1pt]
+M01 & Normal & $M$ & $\mu=\beta_0+\beta_1R$ & Constant $\sigma$ & 4 & -7190.42 & 14388.84 & 14408.28 \\[1.5pt]
+M02 & Normal & $Y$ & $\mu=\beta_0+\beta_1X$ & Constant $\sigma$ & 4 & -5391.58 & 10791.15 & 10810.59 \\[1.5pt]
+M03 & Normal & $Y$ & $\mu=\beta_0+s_2(X)$ & Constant $\sigma$ & 6 & -5344.58 & 10701.15 & 10730.31 \\[1.5pt]
+M04 & Normal & $Y$ & $\mu=\beta_0+s_3(X)$ & Constant $\sigma$ & 7 & -5326.42 & 10666.84 & 10700.86 \\[1.5pt]
+\midrule\multicolumn{9}{@{}l}{\textit{Radius-dependent dispersion}} \\[1pt]
+M05 & Normal & $Y$ & $\mu=\beta_0+\beta_1X$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 5 & -5317.01 & 10644.02 & 10668.31 \\[1.5pt]
+M06 & Normal & $Y$ & $\mu=\beta_0+s_2(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 7 & -5297.39 & 10608.78 & 10642.79 \\[1.5pt]
+M07 & Normal & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 8 & -5251.59 & 10519.18 & 10558.06 \\[1.5pt]
+M08 & Student's $t$ & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\lambda=\gamma_0+\gamma_1X$ & 9 & -5240.72 & 10499.45 & 10543.19 \\[1.5pt]
+M09 & Skew-normal & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 9 & -5223.56 & 10465.12 & 10508.86 \\[1.5pt]
+M10 & Skew-$t$ & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 10 & -5220.51 & 10461.03 & 10509.63 \\[1.5pt]
+M11 & Skew-$t$ & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+h_3(X)$ & 13 & -5205.13 & 10436.27 & 10499.44 \\[1.5pt]
+{\bfseries\boldmath M12} & {\bfseries\boldmath Skew-$t$} & {\bfseries\boldmath $Y$} & {\bfseries\boldmath $\mu=\beta_0+s_4(X)$} & {\bfseries\boldmath $\ln\sigma=\gamma_0+h_3(X)$} & {\bfseries\boldmath 14} & {\bfseries\boldmath -5169.22} & {\bfseries\boldmath 10366.43} & {\bfseries\boldmath 10434.47} \\[1.5pt]
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Every model includes the random intercept $b_j\sim N(0,\tau^2)$ in the mean equation.
+The terms $s_k$ and $h_k$ are natural cubic splines for the mean and log residual standard deviation, with $k$ interior knots at quantiles of $X$.
+$\sigma$ is the residual standard deviation on the response scale, and $\lambda$ is the Student $t$ scale.
+$p$ counts parameters. $\widehat\ell$, AIC, and BIC are on the Earth-mass scale, with a Jacobian for models fit to $Y$. BIC uses $n=953$.
+\end{minipage}
+\end{table}

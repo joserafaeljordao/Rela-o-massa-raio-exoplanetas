@@ -1,0 +1,24 @@
+\begin{abstract}
+We investigated how median mass and the central range of masses vary with radius in 953 objects orbiting 859 host stars. We compared distributional regression models with a random intercept for each star. The selected model used a skew-$t$ distribution for log mass, with natural cubic splines for the mean and the log residual standard deviation. From 5 to $10\,R_\oplus$, the estimated median mass increased from 19.4 to $169.2\,M_\oplus$. At $10\,R_\oplus$, the central 80\% of the fitted mass distribution ranged from 63 to $616\,M_\oplus$. Among the radii examined in the exploratory comparison, the estimated $Q_{90}/Q_{10}$ ratio was higher at $12\,R_\oplus$ than at 6 or $15\,R_\oplus$. This pattern persisted after accounting for recorded multiplicity. Below $1.5\,R_\oplus$, the residuals suggested that the fitted curve overestimated typical mass.
+
+\smallskip
+\noindent\textbf{Keywords}\quad Exoplanets, mass--radius relation, distributional regression, splines, quantiles.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introducao}
+
+The mass--radius relation is important for characterizing exoplanets. Planets with the same radius can have very different masses \citep{chen2017}. We investigate how the median and central range of cataloged masses vary with planetary radius.
+
+At a fixed radius, different masses imply different bulk densities. Bulk density is mass divided by volume and is related to planetary composition and internal structure \citep{rogers2010}. The range of masses helps describe the diversity of objects with similar sizes. Examining this range across radii complements the median curve by identifying where masses are more or less variable.
+
+We examine the shape of the mass--radius relation, how mass variability changes with radius, and which distribution best describes the data. Distributional regression can model these aspects of the relation \citep{rigby2005}. We compare models with linear or nonlinear means and with constant or radius-dependent residual dispersion. We report the median and the 10th and 90th percentiles of mass.
+
+The study uses \Nplanetas{} objects from the PlanetS catalog, available through the DACE platform. The catalog compiles published mass and radius estimates using quality criteria and a review of the literature \citep{dacePlanetS,otegi2020,parc2024}. We consider sample selection and uncertainty in the published measurements when interpreting the results.
+
+\subsection{Objectives}
+\label{sec:objetivos}
+
+The main objective is to characterize how typical mass and the variability of cataloged masses change with radius while accounting for the grouping of planets by host star.
+
+Specifically, we (i) describe the mass--radius relation on the original and logarithmic scales, (ii) compare linear and nonlinear mean functions and assess whether residual dispersion varies with radius, (iii) compare distributions that accommodate asymmetry and heavy tails, and (iv) estimate the median and the central 80\% range of masses and compare these summaries across radii. The results describe associations among the objects represented in the catalog sample.

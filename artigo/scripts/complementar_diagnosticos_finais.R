@@ -1,0 +1,12 @@
+if (.Platform$OS.type == "windows") invisible(Sys.setlocale('LC_CTYPE','Portuguese_Brazil.utf8'))
+arg<-grep('^--file=',commandArgs(FALSE),value=TRUE)
+out<-dirname(dirname(normalizePath(sub('^--file=','',arg),winslash='/',mustWork=TRUE)))
+td<-file.path(out,'resultados_selecionados','tabelas')
+r<-read.csv(file.path(td,'residuos_modelo_final.csv'),fileEncoding='UTF-8')
+z<-r$residuo;stopifnot(all(abs(z)<4))
+h<-hist(z,breaks=seq(-4,4,by=.4),plot=FALSE)
+write.csv(data.frame(inferior=head(h$breaks,-1),superior=tail(h$breaks,-1),centro=h$mids,
+ contagem=h$counts,densidade=h$density),file.path(td,'histograma_residuos_final.csv'),row.names=FALSE)
+ref<-seq(-4,4,length.out=400)
+write.csv(data.frame(z=ref,densidade=dnorm(ref)),file.path(td,'referencia_normal.csv'),row.names=FALSE)
+stopifnot(sum(h$counts)==953)

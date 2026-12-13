@@ -1,0 +1,2 @@
+"modelo","planetas","estrelas","parametros","raios","contrastes","erro_max_coeficientes_media","erro_max_razao_anterior","metodo","contraste","alcance"
+"M14",953,859,14,231,4,0,2.1094237467878e-14,"Delta multivariado no log10 de Q90/Q10; Jacobiano Q90 menos Q10; covariancia conjunta M14","Razao entre F(raio_final) e F(raio_inicial); covariancia entre raios preservada","ICs pontuais e quatro contrastes exploratorios condicionados ao modelo; p ajustado por Bonferroni-Holm entre esses contrastes; sem correcao pela selecao de modelos ou raios"

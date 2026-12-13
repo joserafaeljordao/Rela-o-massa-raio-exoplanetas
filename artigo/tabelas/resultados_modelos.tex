@@ -1,0 +1,38 @@
+\begin{table}[!htb]
+\centering\small
+\caption{Comparação dos 12 modelos por máxima verossimilhança marginal.}
+\label{tab:modelos_resultados}
+\begin{minipage}{\linewidth}\footnotesize
+$M$ e $R$ são a massa e o raio em unidades terrestres. $Y=\log_{10}M$ e $X=\log_{10}R$.
+\end{minipage}
+\par\smallskip
+\setlength{\tabcolsep}{1.9pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l>{\raggedright\arraybackslash}p{2.05cm}cllrrrr@{}}
+\toprule
+Modelo & Família & Resp. & Média & Dispersão residual & $p$ & $\widehat\ell$ & AIC & BIC \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Dispersão constante}} \\[1pt]
+M01 & Normal & $M$ & $\mu=\beta_0+\beta_1R$ & $\sigma$ constante & 4 & -7190,42 & 14388,84 & 14408,28 \\[1.5pt]
+M02 & Normal & $Y$ & $\mu=\beta_0+\beta_1X$ & $\sigma$ constante & 4 & -5391,58 & 10791,15 & 10810,59 \\[1.5pt]
+M03 & Normal & $Y$ & $\mu=\beta_0+s_2(X)$ & $\sigma$ constante & 6 & -5344,58 & 10701,15 & 10730,31 \\[1.5pt]
+M04 & Normal & $Y$ & $\mu=\beta_0+s_3(X)$ & $\sigma$ constante & 7 & -5326,42 & 10666,84 & 10700,86 \\[1.5pt]
+\midrule\multicolumn{9}{@{}l}{\textit{Dispersão dependente do raio}} \\[1pt]
+M05 & Normal & $Y$ & $\mu=\beta_0+\beta_1X$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 5 & -5317,01 & 10644,02 & 10668,31 \\[1.5pt]
+M06 & Normal & $Y$ & $\mu=\beta_0+s_2(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 7 & -5297,39 & 10608,78 & 10642,79 \\[1.5pt]
+M07 & Normal & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 8 & -5251,59 & 10519,18 & 10558,06 \\[1.5pt]
+M08 & $t$ de Student & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\lambda=\gamma_0+\gamma_1X$ & 9 & -5240,72 & 10499,45 & 10543,19 \\[1.5pt]
+M09 & Normal assimétrica & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 9 & -5223,56 & 10465,12 & 10508,86 \\[1.5pt]
+M10 & $t$ assimétrica & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+\gamma_1X$ & 10 & -5220,51 & 10461,03 & 10509,63 \\[1.5pt]
+M11 & $t$ assimétrica & $Y$ & $\mu=\beta_0+s_3(X)$ & $\ln\sigma=\gamma_0+h_3(X)$ & 13 & -5205,13 & 10436,27 & 10499,44 \\[1.5pt]
+{\bfseries\boldmath M12} & {\bfseries\boldmath $t$ assimétrica} & {\bfseries\boldmath $Y$} & {\bfseries\boldmath $\mu=\beta_0+s_4(X)$} & {\bfseries\boldmath $\ln\sigma=\gamma_0+h_3(X)$} & {\bfseries\boldmath 14} & {\bfseries\boldmath -5169,22} & {\bfseries\boldmath 10366,43} & {\bfseries\boldmath 10434,47} \\[1.5pt]
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+Todos os modelos somam $b_j\sim N(0,\tau^2)$ ao lado direito da equação da média.
+$s_k$ e $h_k$ são splines cúbicas naturais na média e no logaritmo do desvio padrão residual, com $k$ nós internos em quantis de $X$.
+$\sigma$ é o desvio padrão residual na escala da resposta e $\lambda$ é a escala da $t$ de Student.
+$p$ é o número de parâmetros. $\widehat\ell$, AIC e BIC usam a escala da massa em unidades terrestres, com jacobiano nos ajustes de $Y$. O BIC usa $n=953$.
+\end{minipage}
+\end{table}

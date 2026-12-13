@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+insumos/** -text
+*.rds binary
+*.png binary
+*.pdf binary

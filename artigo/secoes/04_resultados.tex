@@ -1,0 +1,170 @@
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Distribuições, relação massa--raio e estrutura dos sistemas}
+
+\noindent\begin{minipage}{\linewidth}
+As massas variaram de $0{,}33$ a $6.747{,}49\,M_\oplus$, e os raios de $0{,}69$ a $22{,}26\,R_\oplus$. A relação entre essas medidas apresentou curvatura e diferenças de dispersão ao longo da amostra (Figura~\ref{fig:massa_raio_descritiva}). Na escala original, planetas com raios próximos concentraram uma ampla faixa de massas. A transformação logarítmica evidenciou uma associação crescente mais definida, com mudança de comportamento entre planetas de menores e maiores dimensões.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{resultados_selecionados/figuras/F01_massa_raio_descritiva.png}
+\caption{Relação observada entre massa e raio nas escalas original e logarítmica. Cada ponto representa um planeta. Os pontos verdes identificam planetas cujas estrelas hospedeiras possuem dois ou mais planetas na amostra; os pontos cinza correspondem a estrelas com uma única observação.}
+\label{fig:massa_raio_descritiva}
+\end{figure}
+\end{minipage}
+
+A correlação de Pearson aumentou de $0{,}365$ na escala original para $0{,}907$ entre os logaritmos. A correlação de Spearman foi $0{,}792$ (Tabela~\ref{tab:correlacoes_resultados}), indicando associação monotônica positiva. Essas medidas resumem a associação global, mas não representam a curvatura nem as mudanças locais de dispersão observadas no gráfico.
+
+\input{tabelas/resultados_correlacoes}
+
+Das \Nestrelas{} estrelas, \Nunicas{} ($91{,}9\%$) tinham um único planeta na amostra. As 70 estrelas com mais de um registro reuniram 164 planetas ($17{,}2\%$ da amostra).
+
+\noindent\begin{minipage}{\linewidth}
+Na escala original, a massa apresentou forte assimetria à direita, com 588 dos 953 objetos na primeira classe, que vai até cerca de $225\,M_\oplus$. O logaritmo distribuiu essas observações ao longo de mais classes. Na escala original, os raios se concentraram principalmente em torno de 2 a $3\,R_\oplus$ e de 11 a $13\,R_\oplus$ (Figura~\ref{fig:histogramas_massa_raio}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{resultados_selecionados/figuras/F07_histogramas_massa_raio.png}
+\caption{Distribuições observadas de massa e raio nos 953 objetos, na escala original (acima) e na escala de logaritmos na base 10 (abaixo). Cada painel usa 30 classes de igual amplitude na escala do eixo horizontal. O eixo vertical indica o número de planetas por classe.}
+\label{fig:histogramas_massa_raio}
+\end{figure}
+\end{minipage}
+
+\subsection{Comparação e seleção dos modelos}
+
+A Tabela~\ref{tab:modelos_resultados} organiza os 12 modelos pela estrutura de dispersão residual. Entre os de dispersão residual constante, o AIC caiu ao passar para a escala log--log (M01--M02) e ao acrescentar curvatura à média (M02--M04). O TRV sustentou a inclusão da spline de dois nós (M02--M03, $\chi^2_2=94{,}00$, $p<0{,}001$).
+
+Modelar o desvio padrão residual do logaritmo da massa em função do raio melhorou o ajuste com média linear (M02--M05, $\chi^2_1=149{,}13$, $p<0{,}001$) e com spline de dois nós (M03--M06, $\chi^2_1=94{,}37$, $p<0{,}001$). Com a mesma estrutura de média e de dispersão residual, a $t$ assimétrica teve o menor AIC (M07--M10). Nessa família, usar uma spline em $\ln\sigma$ também melhorou o ajuste (M10--M11, $\chi^2_3=30{,}76$, $p<0{,}001$).
+
+O M12 teve os menores AIC e BIC. A spline de quatro nós na média reduziu o AIC em 69,84 pontos em relação ao M11. Como as posições dos nós mudaram, a comparação usou critérios de informação. A escolha se manteve ao calcular o BIC pelo número de estrelas.
+
+\input{tabelas/resultados_modelos}
+
+\subsection{Especificação e interpretação do modelo selecionado}
+\label{sec:modelo_final}
+
+O modelo selecionado descreve o logaritmo da massa por
+\begin{align}
+Y_{ij}&=\mu(X_{ij})+b_j+\sigma(X_{ij})Z_{ij},
+&b_j&\sim N(0,\tau^2),\label{eq:modelo_final}\\
+\mu(x)&=\beta_0+\sum_{k=1}^{5}\beta_k B_k(x),\label{eq:media_final}\\
+\ln\sigma(x)&=\gamma_0+\gamma_1(x-c)+\sum_{r=1}^{3}\delta_r U_r(x),
+&c&=1{,}04957.\label{eq:dispersao_final}
+\end{align}
+As variáveis $Y$ e $X$ são os logaritmos da massa e do raio em unidades terrestres. O erro $Z_{ij}$ segue a distribuição $t$ assimétrica centrada e padronizada, com média zero e variância um. Assim, $\mu(x)$ representa a média marginal de $Y$, enquanto $\sigma(x)$ é o desvio padrão residual de $Y$ condicional à estrela. A variância marginal de $Y$ em cada raio é $\tau^2+\sigma^2(x)$.
+
+O M12 possui splines naturais não penalizadas com quatro nós internos em $\mu(x)$ e três em $\ln\sigma(x)$, com 14 parâmetros no total. Na escala de $Y$, o desvio padrão entre estrelas foi $\widehat\tau=0{,}111$ (IC de 95\% de $0{,}090$ a $0{,}138$). Na escala de massas terrestres, o M12 tem média infinita e quantis finitos.
+
+A Tabela~\ref{tab:quantis_M14} apresenta a mediana e os percentis 10 e 90. Em $10\,R_\oplus$, a mediana foi $169{,}20\,M_\oplus$, com IC de 95\% de $151{,}86$ a $188{,}53\,M_\oplus$. Nesse raio, a faixa central de 80\% das massas ajustadas foi de $62{,}88$ a $615{,}83\,M_\oplus$. O IC informa a precisão da mediana. A faixa informa quanto variam as massas entre planetas de mesmo raio.
+
+Em $2\,R_\oplus$, a mediana foi $5{,}09$ vezes a estimada em $1\,R_\oplus$ (IC de 95\% de $4{,}42$ a $5{,}86$). Em $10\,R_\oplus$, foi $8{,}71$ vezes a estimada em $5\,R_\oplus$ (IC de 95\% de $7{,}60$ a $9{,}98$). A comparação que usa $1\,R_\oplus$ requer cautela pelo padrão dos resíduos abaixo de $1{,}5\,R_\oplus$.
+
+\noindent\begin{minipage}{\linewidth}
+A Figura~\ref{fig:resultado_final} mostra a massa mediana e a faixa central das massas ao longo do raio.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.87\linewidth,height=0.44\textheight,keepaspectratio]{resultados_selecionados/figuras/R01_quantis_marginais_M14.png}
+\caption{Distribuição marginal da massa no M12. A faixa azul é o IC pontual de 95\% da mediana. A faixa laranja delimita os 80\% centrais das massas ajustadas para cada raio. Massa e raio em unidades terrestres, com ambos os eixos em escala logarítmica.}
+\label{fig:resultado_final}
+\end{figure}
+\end{minipage}
+
+\input{tabelas/resultados_quantis_M14}
+\FloatBarrier
+
+\noindent\begin{minipage}{\linewidth}
+\subsection{Largura relativa da faixa central das massas}
+\label{sec:largura_relativa}
+
+A Figura~\ref{fig:razao_quantis_IC} mostra como varia $F(R)=Q_{90}/Q_{10}$, a razão entre os limites da faixa central de 80\% das massas. Entre os raios destacados, a maior razão foi estimada em $12\,R_\oplus$, onde o percentil 90 foi cerca de dez vezes o percentil 10.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth,height=0.27\textheight,keepaspectratio]{resultados_selecionados/figuras/A03_razao_quantis_M14.png}
+\caption{Razão marginal $Q_{90}/Q_{10}$ no M12. A banda é o IC pontual de 95\% da razão. Os pontos marcam $1$, $6$, $12$ e $15\,R_\oplus$.}
+\label{fig:razao_quantis_IC}
+\end{figure}
+
+A Tabela~\ref{tab:razao_quant_M14} apresenta a razão e seu IC em cada raio destacado. A Tabela~\ref{tab:contrastes_razao_M14} compara diretamente essas razões. De $12$ para $15\,R_\oplus$, a razão caiu cerca de 24\% (IC individual de 95\% para a queda de 10\% a 36\%). Como os raios foram escolhidos após a inspeção das curvas, os contrastes são exploratórios.
+
+\input{tabelas/razao_quantis_M14}
+\end{minipage}
+
+\subsection{Comparação com o modelo normal linear}
+\label{sec:comparacao_normal_linear}
+
+\noindent\begin{minipage}{\linewidth}
+A Figura~\ref{fig:comparacao_M02_M14} compara as medianas e os ICs dos dois modelos na linha superior e as faixas centrais de massa na linha inferior.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.57\textheight,keepaspectratio]{resultados_selecionados/figuras/comparacao_curvas_M02_M14.png}
+\caption{Comparação das distribuições marginais ajustadas da massa no M02 (esquerda) e no M12 (direita). Acima, medianas e ICs pontuais de 95\%. Abaixo, faixas centrais de 80\% das massas e os mesmos planetas observados em cinza.}
+\label{fig:comparacao_M02_M14}
+\end{figure}
+\end{minipage}
+
+A diferença entre a mediana do modelo normal linear em log--log (M02) e a do M12 depende do raio. Em $5\,R_\oplus$, por exemplo, a massa mediana estimada foi de $41{,}4\,M_\oplus$ no M02 e $19{,}4\,M_\oplus$ no M12. Nos maiores raios observados, a mediana do M02 continua aumentando, enquanto a do M12 diminui. Mesmo com ICs estreitos, os modelos podem indicar massas típicas diferentes para o mesmo raio.
+
+A diferença também aparece na faixa central de 80\% das massas. No M02, o percentil 90 é cerca de 8,9 vezes o percentil 10 em qualquer raio. Em termos proporcionais, a faixa ajustada pelo M02 é mais ampla nos raios pequenos e mais estreita em $12\,R_\oplus$ do que a faixa do M12. A comparação em $1\,R_\oplus$ exige cautela, pois o diagnóstico apontou desvio no ajuste do M12 abaixo de $1{,}5\,R_\oplus$.
+
+\subsection{Diagnóstico residual do modelo final}
+
+\noindent\begin{minipage}{\linewidth}
+A Figura~\ref{fig:diagnosticos_finais} reúne os gráficos dos resíduos quantílicos do M12.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{resultados_selecionados/figuras/D01_painel_residuos_modelo_final.png}
+\caption{Painel de diagnóstico do modelo final, com resíduos quantílicos calculados sequencialmente dentro de cada estrela. (A) QQ plot com referência normal e faixa pontual aproximada de 95\%; (B) histograma e densidade normal padrão; (C) resíduos em função da média ajustada do logaritmo da massa; (D) resíduos em função do logaritmo do raio; (E) médias e medianas dos resíduos em oito faixas por quantis do logaritmo do raio; (F) desvios padrão nas mesmas faixas. Em C e D, verde identifica planetas de estrelas com repetição na amostra, e cinza, estrelas com uma observação. As referências esperadas são localização zero e desvio padrão um.}
+\label{fig:diagnosticos_finais}
+\end{figure}
+\end{minipage}
+
+Os resíduos quantílicos apresentaram média de $-0{,}020$, desvio padrão de $1{,}003$, assimetria de $-0{,}005$ e excesso de curtose de $0{,}062$. O QQ plot e o histograma mostraram proximidade global com a referência normal padrão. Duas observações apresentaram resíduos com módulo superior a três, e os extremos foram $-3{,}369$ e $3{,}812$.
+
+Nas oito faixas por quantis do logaritmo do raio, os desvios padrão dos resíduos variaram de $0{,}923$ a $1{,}164$, e as medianas, de $-0{,}140$ a $0{,}133$. Nos 49 planetas abaixo de $1{,}5\,R_\oplus$, os resíduos quantílicos tiveram média de $-0{,}222$, mediana de $-0{,}282$ e desvio padrão de $0{,}826$. O predomínio de resíduos negativos sugere que o modelo superestima a massa típica nessa região.
+
+\subsection{Diagnóstico do intercepto aleatório por estrela}
+\label{sec:diagnostico_estrela}
+
+\noindent\begin{minipage}{\linewidth}
+A Figura~\ref{fig:diagnostico_estrela} reúne os QQs, as estimativas por estrela e a correlação prevista.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio]{resultados_selecionados/diagnostico_efeito_estrela/painel_efeito_estrela_M14.png}
+\caption{Diagnóstico do intercepto aleatório por estrela no M12. Os QQs comparam as estimativas dos efeitos aleatórios com a referência simulada para todas as estrelas (A) e para as estrelas com repetição (B). Os intervalos condicionais individuais em C referem-se às 70 estrelas com repetição. D mostra a correlação prevista entre as log-massas de dois planetas de mesmo raio pertencentes à mesma estrela.}
+\label{fig:diagnostico_estrela}
+\end{figure}
+\end{minipage}
+
+O M12, com intercepto aleatório por estrela, teve log-verossimilhança de $-146{,}67$ na escala do logaritmo da massa. Ao fixar $\tau^2=0$ e reestimar os demais parâmetros, ela caiu para $-163{,}31$. O TRV foi 33,29 ($p$ assintótico $=4{,}0\times10^{-9}$), favorecendo o ajuste que permite variação entre estrelas.
+
+O QQ simulado das estimativas do intercepto aleatório ficou próximo da referência para as \Nestrelas{} estrelas ($p=0{,}850$). Nas 70 estrelas com mais de um planeta registrado, os interceptos estimados ficaram abaixo da referência ($p=0{,}0025$). Após centralizar os efeitos observados e simulados, o desvio ficou menos evidente ($p=0{,}215$), sugerindo uma diferença de localização nesse grupo.
+
+A medida de dependência dentro dos sistemas foi compatível com a referência simulada ($p=0{,}145$). A correlação prevista entre as log-massas de dois planetas da mesma estrela e de mesmo raio foi de 0,63 em $1\,R_\oplus$ e de 0,08 em $10\,R_\oplus$. A diferença ocorre porque o desvio padrão residual muda com o raio, enquanto o desvio padrão entre estrelas é constante. A estimativa em $1\,R_\oplus$ deve ser lida com cautela pelo desvio residual nos menores raios.
+
+\subsection{Sensibilidade à inclusão da multiplicidade registrada}
+\label{sec:sensibilidade_multiplicidade}
+
+\noindent\begin{minipage}{\linewidth}
+A Figura~\ref{fig:sensibilidade_multiplicidade} compara a mediana e a razão $Q_{90}/Q_{10}$ nos dois ajustes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth,height=0.51\textheight,keepaspectratio]{resultados_selecionados/sensibilidade_indicador_repeticao/curvas_sensibilidade_indicador.png}
+\caption{Mediana marginal (A) e razão $Q_{90}/Q_{10}$ (B) no M12 e no ajuste com indicador, padronizado pela proporção de estrelas com repetição. As bandas são ICs pontuais de 95\%. Os pontos marcam os raios dos contrastes exploratórios.}
+\label{fig:sensibilidade_multiplicidade}
+\end{figure}
+\end{minipage}
+
+Com o indicador, a massa mediana estimada a um mesmo raio foi 22\% menor para os planetas de estrelas com repetição do que para os de estrelas com um único planeta registrado (IC de 95\% da redução de 14\% a 29\%). O AIC caiu 23,3 pontos. No grupo com repetição, a mediana dos resíduos quantílicos passou de $-0{,}304$ para $-0{,}014$. O QQ das estimativas dos interceptos aleatórios também se aproximou da referência simulada ($p=0{,}555$). O desvio residual abaixo de $1{,}5\,R_\oplus$ diminuiu, mas persistiu. A diferença entre os grupos é associativa e se refere à multiplicidade registrada na amostra.
+
+Após a padronização por estrela, a curva da mediana permaneceu próxima da curva do M12. Em $5\,R_\oplus$, a mediana passou de 19,4 para $21{,}1\,M_\oplus$ e, em $10\,R_\oplus$, de 169,2 para $168{,}0\,M_\oplus$. Nos dois ajustes, a razão $Q_{90}/Q_{10}$ foi maior em $12\,R_\oplus$ do que nos demais raios comparados.
+
+O contraste entre 6 e $15\,R_\oplus$ foi sensível à especificação. Com o indicador, a razão $Q_{90}/Q_{10}$ em $15\,R_\oplus$ foi 1,45 vez a estimada em $6\,R_\oplus$ (IC individual de 95\% de 1,02 a 2,06). O $p$ ajustado passou de 0,175 no M12 para 0,040 com o indicador. A comparação é exploratória e exige cautela, pois, no grupo com repetição, os raios observados chegam a cerca de $13\,R_\oplus$.
+
+Os Apêndices~\ref{sec:complemento_tecnico}, \ref{sec:resultados_complementares} e~\ref{sec:detalhes_metodos} reúnem, respectivamente, os parâmetros e ICs dos quantis do M12, a descritiva por estrela e faixa de raio e os detalhes da estimação e dos diagnósticos.

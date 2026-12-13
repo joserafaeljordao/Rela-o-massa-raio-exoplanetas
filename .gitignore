@@ -1,0 +1,18 @@
+/.venv/
+.matplotlib/
+__pycache__/
+.Rhistory
+.RData
+.Rproj.user/
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex*
+/artigo/resultados_selecionados/*.html
+/artigo_en/figure_build_*/
+
+# Local copies of the two PDFs named for submission.
+/artigo/Jose_rafael_jordao-relacao_massa-raio.pdf
+/artigo_en/jose_rafael_jordao_mass–radius relation.pdf

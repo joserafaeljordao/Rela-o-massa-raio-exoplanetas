@@ -1,0 +1,48 @@
+\section{Complemento técnico do modelo M12}
+\label{sec:complemento_tecnico}
+
+\subsection{Coeficientes e escalas de estimação}
+
+A Tabela~\ref{tab:coeficientes_tecnicos} preserva os coeficientes e os intervalos do ajuste selecionado. As bases de spline atuam conjuntamente na construção das curvas; seus coeficientes não representam, isoladamente, uma variação constante da massa por unidade de raio.
+
+A spline da média possui quatro nós internos, correspondentes aos raios $2{,}597$, $9{,}330$, $12{,}037$ e $14{,}235\,R_\oplus$, e cinco funções de base $B_k$. A spline da dispersão possui três nós internos, em $3{,}040$, $11{,}209$ e $13{,}597\,R_\oplus$; os termos $U_r$ representam sua curvatura após a separação do componente linear. Ambas foram construídas na escala de $X$, com limites externos nos extremos observados, $0{,}695$ e $22{,}261\,R_\oplus$. As posições dos nós seguiram os quantis definidos pela regra do R.
+
+O parâmetro de assimetria foi $\widehat\alpha=2{,}03$ (IC de 95\%: $1{,}19$--$2{,}86$), e os graus de liberdade foram $\widehat\nu=13{,}29$ (IC de 95\%: $5{,}03$--$44{,}05$). A variância entre estrelas na escala de $Y$ foi $0{,}01238$, correspondendo ao DP $\widehat\tau=0{,}111$ informado no texto principal.
+
+\input{tabelas/coeficientes_tecnicos_M14}
+
+\subsection{Desvio padrão residual do logaritmo da massa}
+
+O desvio padrão residual de $Y=\log_{10}(M/M_\oplus)$ foi $0{,}085$ (IC de 95\%: $0{,}056$--$0{,}129$) em $1\,R_\oplus$, $0{,}252$ (IC de 95\%: $0{,}215$--$0{,}295$) em $5\,R_\oplus$ e $0{,}386$ (IC de 95\%: $0{,}343$--$0{,}435$) em $10\,R_\oplus$, diminuindo para $0{,}208$ (IC de 95\%: $0{,}150$--$0{,}288$) em $20\,R_\oplus$. A razão entre as variâncias residuais em $10$ e $5\,R_\oplus$ foi $2{,}35$ (IC de 95\%: $1{,}81$--$3{,}05$); entre $20$ e $10\,R_\oplus$, foi $0{,}290$ (IC de 95\%: $0{,}147$--$0{,}573$).
+
+Essas medidas se referem ao logaritmo da massa, condicional ao efeito da estrela. O TRV de inclusão da spline na dispersão avaliou termos de $\ln\sigma(x)$; não foi um teste direto de $Q_{90}/Q_{10}$. Na especificação $t$ assimétrica aplicada ao logaritmo, a massa na escala original não possui média ou variância finitas, mas seus quantis permanecem definidos. Isso não altera a interpretação de $\sigma$ como DP residual de $Y$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{resultados_selecionados/figuras/A01_DP_log_M14.png}
+\caption{Desvio padrão residual de $\log_{10}(M/M_\oplus)$ no M12 e seu IC pontual de 95\%. Esta curva é um resumo técnico da dispersão no logaritmo; não representa um DP da massa em unidades terrestres nem a faixa marginal $Q_{10}$--$Q_{90}$.}
+\label{fig:DP_tecnico_M14}
+\end{figure}
+\FloatBarrier
+
+\subsection{Intervalos de confiança dos quantis marginais}
+\label{sec:IC_quantis_M14}
+
+A Tabela~\ref{tab:IC_quantis_M14} e a Figura~\ref{fig:IC_quantis_M14} apresentam os ICs de 95\% para $Q_{10}$, $Q_{50}$ e $Q_{90}$, mantendo o mesmo ajuste M12. O gradiente de cada quantil foi obtido por diferenciação implícita da CDF marginal, propagando a covariância conjunta dos 14 parâmetros pelo método delta. As derivadas foram conferidas por perturbação dos parâmetros e reinversão da CDF com outra ordem de quadratura. Os ICs de $Q_{50}$ reproduziram os intervalos da mediana da análise principal.
+
+Cada banda mostra a precisão da estimativa de um quantil em cada raio. O cálculo mantém o M12 como modelo escolhido. A seção a seguir detalha o cálculo dos ICs da razão $Q_{90}/Q_{10}$ e dos contrastes apresentados na Seção~\ref{sec:largura_relativa}.
+
+\input{tabelas/IC95_quantis_M14}
+
+\subsection{Incerteza e contrastes da razão entre quantis}
+\label{sec:IC_razao_quantis}
+
+Aplicou-se o método delta a $D(R)=\log_{10}F(R)=q_{0{,}9}(R)-q_{0{,}1}(R)$, em que $q_p$ é o quantil da log-massa. Para os contrastes, usou-se $D(R_b)-D(R_a)$. Os gradientes dessas diferenças e a matriz de covariância do M12 preservam a covariância entre quantis e raios. Os limites dos ICs foram convertidos por $10^x$. Nos contrastes, a razão um indica igualdade.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{resultados_selecionados/figuras/A02_IC95_quantis_marginais_M14.png}
+\caption{Quantis marginais da massa e seus ICs pontuais de 95\%: (A) $Q_{10}$; (B) $Q_{50}$, a mediana; (C) $Q_{90}$. Cada painel apresenta um quantil e seu próprio IC, calculado pelo método delta multivariado. Os três painéis usam as mesmas escalas logarítmicas, com massa e raio expressos em unidades terrestres. As bandas descrevem a incerteza dos quantis, não uma faixa de massas de planetas.}
+\label{fig:IC_quantis_M14}
+\end{figure}
+\FloatBarrier

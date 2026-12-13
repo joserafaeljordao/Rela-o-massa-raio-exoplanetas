@@ -1,0 +1,2 @@
+"modelo","planetas","estrelas","parametros","curvas","quantis_verificados","erro_max_CDF_GH321","erro_max_CDF_independente","erro_max_mediana_anterior","metodo","IC_mediana","IC_Q10_Q90"
+"M14",953,859,14,231,693,0.00000000000716937620381941,0.00000000000719591053410795,1.86517468137026e-14,"Inversao da CDF marginal; GH161 e GL64; verificacao GH321 e integracao adaptativa sobre erro skew-t","IC95 delta multivariado preexistente do proprio M14","Nao calculados; limites descrevem a distribuicao de planetas"

@@ -1,0 +1,167 @@
+﻿variableName,label,group,description,unit
+planet_name,Planet Name,General Information,Planet Name,-
+reference,Reference,General Information,Reference,-
+period,Orbital Period,Orbital Parameters,Orbital Period (days),DAY
+planet_mass,Planet Mass,Planet Parameters,Planet Mass (Mjup),JUPITERMASS
+planet_radius,Planet Radius,Planet Parameters,Planet Radius (Rjup),JUPITERRADIUS
+planet_mass_rel_err,Relative Mass Error,Planet Parameters,Relative Mass Error,-
+planet_radius_rel_err,Relative Radius Error,Planet Parameters,Relative Radius Error,-
+host_name,Host Name,General Information,Host Name,-
+planet_letter,Planet Letter,General Information,Planet Letter,-
+tic_id,TIC ID,General Information,TIC ID,-
+gaia_dr3_id,Gaia DR3 ID,General Information,Gaia DR3 ID,-
+discovery_year,Discovery Year,General Information,Discovery Year,-
+discovery_method,Discovery Method,General Information,Discovery Method,-
+discovery_facility,Discovery Facility,General Information,Discovery Facility,-
+discovery_locale,Discovery Locale,General Information,Discovery Locale,-
+number_planets,Number of planets,General Information,Number of planets,-
+ads_link,ADS link,General Information,ADS link,-
+last_updated,Last Updated,General Information,Last Updated,-
+planet_mass_upper,Planet Mass - Upper Unc,Planet Parameters,Planet Mass - Upper Unc (Mjup),JUPITERMASS
+planet_mass_lower,Planet Mass - Lower Unc,Planet Parameters,Planet Mass - Lower Unc (Mjup),JUPITERMASS
+planet_msini,Planet Msin(i),Planet Parameters,Planet Msin(i) (Mjup),JUPITERMASS
+planet_msini_upper,Planet Msin(i) - Upper Unc,Planet Parameters,Planet Msin(i) - Upper Unc (Mjup),JUPITERMASS
+planet_msini_lower,Planet Msin(i) - Lower Unc,Planet Parameters,Planet Msin(i) - Lower Unc (Mjup),JUPITERMASS
+planet_radius_upper,Planet Radius - Upper Unc,Planet Parameters,Planet Radius - Upper Unc (Rjup),JUPITERRADIUS
+planet_radius_lower,Planet Radius - Lower Unc,Planet Parameters,Planet Radius - Lower Unc (Rjup),JUPITERRADIUS
+period_upper,Orbital Period - Upper Unc,Orbital Parameters,Orbital Period - Upper Unc (days),DAY
+period_lower,Orbital Period - Lower Unc,Orbital Parameters,Orbital Period - Lower Unc (days),DAY
+semi_major_axis,Orbit Semi-Major axis,Orbital Parameters,Orbit Semi-Major axis (au),AU
+semi_major_axis_upper,Orbit Semi-Major axis - Upper Unc,Orbital Parameters,Orbit Semi-Major axis - Upper Unc (au),AU
+semi_major_axis_lower,Orbit Semi-Major axis - Lower Unc,Orbital Parameters,Orbit Semi-Major axis - Lower Unc (au),AU
+semi_major_axis_source,Source of the Orbit Semi-Major axis,Orbital Parameters,Source of the Orbit Semi-Major axis,-
+ecc,Eccentricity,Orbital Parameters,Eccentricity,-
+ecc_upper,Eccentricity - Upper Unc,Orbital Parameters,Eccentricity - Upper Unc,-
+ecc_lower,Eccentricity - Lower Unc,Orbital Parameters,Eccentricity - Lower Unc,-
+ecc_upper_flag,Eccentricity Upper Limit Flag,Orbital Parameters,Eccentricity Upper Limit Flag,-
+insolation_flux,Insolation Flux,Planet Parameters,Insolation Flux (Earth Flux),Earth Flux
+insolation_flux_upper,Insolation Flux - Upper Unc,Planet Parameters,Insolation Flux - Upper Unc (Earth Flux),Earth Flux
+insolation_flux_lower,Insolation Flux - Lower Unc,Planet Parameters,Insolation Flux - Lower Unc (Earth Flux),Earth Flux
+equilibrium_temp,Equilibrium Temperature,Planet Parameters,Equilibrium Temperature (K),KELVIN
+equilibrium_temp_upper,Equilibrium Temperature - Upper Unc,Planet Parameters,Equilibrium Temperature - Upper Unc (K),KELVIN
+equilibrium_temp_lower,Equilibrium Temperature - Lower Unc,Planet Parameters,Equilibrium Temperature - Lower Unc (K),KELVIN
+inclination,Inclinaison,Orbital Parameters,Inclinaison (deg),DEG
+inclination_upper,Inclinaison - Upper Unc,Orbital Parameters,Inclinaison - Upper Unc (deg),DEG
+inclination_lower,Inclinaison - Lower Unc,Orbital Parameters,Inclinaison - Lower Unc (deg),DEG
+projected_obliquity,Projected Obliquity,Planet Parameters,Projected Obliquity (deg),DEG
+projected_obliquity_upper,Projected Obliquity - Upper Unc,Planet Parameters,Projected Obliquity - Upper Unc (deg),DEG
+projected_obliquity_lower,Projected Obliquity - Lower Unc,Planet Parameters,Projected Obliquity - Lower Unc (deg),DEG
+projected_obliquity_ref,Projected Obliquity Reference,Planet Parameters,Projected Obliquity Reference,-
+epoch_periastron,Epoch of Periastron,Orbital Parameters,Epoch of Periastron (days),DAY
+epoch_periastron_upper,Epoch of Periastron - Upper Unc,Orbital Parameters,Epoch of Periastron - Upper Unc (days),DAY
+epoch_periastron_lower,Epoch of Periastron - Lower Unc,Orbital Parameters,Epoch of Periastron - Lower Unc (days),DAY
+argument_periastron,Argument of Periastron,Orbital Parameters,Argument of Periastron (deg),DEG
+argument_periastron_upper,Argument of Periastron - Upper Unc,Orbital Parameters,Argument of Periastron - Upper Unc (deg),DEG
+argument_periastron_lower,Argument of Periastron - Lower Unc,Orbital Parameters,Argument of Periastron - Lower Unc (deg),DEG
+impact_parameter,Impact parameter,Planet Parameters,Impact parameter,-
+impact_parameter_upper,Impact parameter - Upper Unc,Planet Parameters,Impact parameter - Upper Unc,-
+impact_parameter_lower,Impact parameter - Lower Unc,Planet Parameters,Impact parameter - Lower Unc,-
+impact_parameter_source,Source of the Impact parameter,Planet Parameters,Source of the Impact parameter,-
+transit_depth,Transit Depth,Planet Parameters,Transit Depth (percent),percent
+transit_depth_upper,Transit Depth - Upper Unc,Planet Parameters,Transit Depth - Upper Unc (percent),percent
+transit_depth_lower,Transit Depth - Lower Unc,Planet Parameters,Transit Depth - Lower Unc (percent),percent
+transit_depth_source,Source of the Transit Depth,Planet Parameters,Source of the Transit Depth,-
+transit_duration,Transit Duration,Orbital Parameters,Transit Duration (hrs),HOUR
+transit_duration_upper,Transit Duration - Upper Unc,Orbital Parameters,Transit Duration - Upper Unc (hrs),HOUR
+transit_duration_lower,Transit Duration - Lower Unc,Orbital Parameters,Transit Duration - Lower Unc (hrs),HOUR
+transit_midpoint,Transit Midpoint,Orbital Parameters,Transit Midpoint (julian days),JD
+transit_midpoint_upper,Transit Midpoint - Upper Unc,Orbital Parameters,Transit Midpoint - Upper Unc (julian days),DAY
+transit_midpoint_lower,Transit Midpoint - Lower Unc,Orbital Parameters,Transit Midpoint - Lower Unc (julian days),DAY
+measured_rv_semi_amplitude,Measured Radial Velocity Semi-Amplitude,Planet Parameters,Measured Radial Velocity Semi-Amplitude (m/s),MPS
+measured_rv_semi_amplitude_upper,Measured Radial Velocity Semi-Amplitude - Upper Unc,Planet Parameters,Measured Radial Velocity Semi-Amplitude - Upper Unc (m/s),MPS
+measured_rv_semi_amplitude_lower,Measured Radial Velocity Semi-Amplitude - Lower Unc,Planet Parameters,Measured Radial Velocity Semi-Amplitude - Lower Unc (m/s),MPS
+spectral_type,Spectral Type,Stellar Parameters,Spectral Type,-
+stellar_eff_temp,Stellar Effective Temperature,Stellar Parameters,Stellar Effective Temperature (K),KELVIN
+stellar_eff_temp_upper,Stellar Effective Temperature - Upper Unc,Stellar Parameters,Stellar Effective Temperature - Upper Unc (K),KELVIN
+stellar_eff_temp_lower,Stellar Effective Temperature - Lower Unc,Stellar Parameters,Stellar Effective Temperature - Lower Unc (K),KELVIN
+stellar_radius,Stellar Radius,Stellar Parameters,Stellar Radius (Rsun),SUNRADIUS
+stellar_radius_upper,Stellar Radius - Upper Unc,Stellar Parameters,Stellar Radius - Upper Unc (Rsun),SUNRADIUS
+stellar_radius_lower,Stellar Radius - Lower Unc,Stellar Parameters,Stellar Radius - Lower Unc (Rsun),SUNRADIUS
+stellar_mass,Stellar Mass,Stellar Parameters,Stellar Mass (Msun),SUNMASS
+stellar_mass_upper,Stellar Mass - Upper Unc,Stellar Parameters,Stellar Mass - Upper Unc (Msun),SUNMASS
+stellar_mass_lower,Stellar Mass - Lower Unc,Stellar Parameters,Stellar Mass - Lower Unc (Msun),SUNMASS
+stellar_metallicity,Stellar Metallicity,Stellar Parameters,Stellar Metallicity (dex),DEX
+stellar_metallicity_upper,Stellar Metallicity - Upper Unc,Stellar Parameters,Stellar Metallicity - Upper Unc (dex),DEX
+stellar_metallicity_lower,Stellar Metallicity - Lower Unc,Stellar Parameters,Stellar Metallicity - Lower Unc (dex),DEX
+stellar_metallicity_ratio,Stellar Metallicity Ratio,Stellar Parameters,Stellar Metallicity Ratio,-
+stellar_luminosity,Stellar Luminosity,Stellar Parameters,Stellar Luminosity (log(Lsun)),log(lsun)
+stellar_luminosity_upper,Stellar Luminosity - Upper Unc,Stellar Parameters,Stellar Luminosity - Upper Unc (log(Lsun)),log(lsun)
+stellar_luminosity_lower,Stellar Luminosity - Lower Unc,Stellar Parameters,Stellar Luminosity - Lower Unc (log(Lsun)),log(lsun)
+stellar_surface_gravity,Stellar Surface Gravity,Stellar Parameters,Stellar Surface Gravity (log(cm/s²)),log(cm/s²)
+stellar_surface_gravity_upper,Stellar Surface Gravity - Upper Unc,Stellar Parameters,Stellar Surface Gravity - Upper Unc (log(cm/s²)),log(cm/s²)
+stellar_surface_gravity_lower,Stellar Surface Gravity - Lower Unc,Stellar Parameters,Stellar Surface Gravity - Lower Unc (log(cm/s²)),log(cm/s²)
+stellar_age,Stellar Age,Stellar Parameters,Stellar Age (Gyr),GYEAR
+stellar_age_upper,Stellar Age - Upper Unc,Stellar Parameters,Stellar Age - Upper Unc (Gyr),GYEAR
+stellar_age_lower,Stellar Age - Lower Unc,Stellar Parameters,Stellar Age - Lower Unc (Gyr),GYEAR
+stellar_rotational_velocity,Stellar Rotational Velocity,Stellar Parameters,Stellar Rotational Velocity (km/s),KMPS
+stellar_rotational_velocity_upper,Stellar Rotational Velocity - Upper Unc,Stellar Parameters,Stellar Rotational Velocity - Upper Unc (km/s),KMPS
+stellar_rotational_velocity_lower,Stellar Rotational Velocity - Lower Unc,Stellar Parameters,Stellar Rotational Velocity - Lower Unc (km/s),KMPS
+stellar_rotational_period,Stellar Rotational Period,Stellar Parameters,Stellar Rotational Period (days),DAY
+stellar_rotational_period_upper,Stellar Rotational Period - Upper Unc,Stellar Parameters,Stellar Rotational Period - Upper Unc (days),DAY
+stellar_rotational_period_lower,Stellar Rotational Period - Lower Unc,Stellar Parameters,Stellar Rotational Period - Lower Unc (days),DAY
+v_mag,V Mag,Stellar Parameters,V Mag,-
+v_mag_upper,V Mag - Upper Unc,Stellar Parameters,V Mag - Upper Unc,-
+v_mag_lower,V Mag - Lower Unc,Stellar Parameters,V Mag - Lower Unc,-
+j_mag,J Mag,Stellar Parameters,J Mag,-
+j_mag_upper,J Mag - Upper Unc,Stellar Parameters,J Mag - Upper Unc,-
+j_mag_lower,J Mag - Lower Unc,Stellar Parameters,J Mag - Lower Unc,-
+k_mag,K Mag,Stellar Parameters,K Mag,-
+k_mag_upper,K Mag - Upper Unc,Stellar Parameters,K Mag - Upper Unc,-
+k_mag_lower,K Mag - Lower Unc,Stellar Parameters,K Mag - Lower Unc,-
+distance,Distance,Gaia DR3 Stellar Parameters,Distance (pc),PARSEC
+distance_upper,Distance - Upper Unc,Gaia DR3 Stellar Parameters,Distance - Upper Unc (pc),PARSEC
+distance_lower,Distance - Lower Unc,Gaia DR3 Stellar Parameters,Distance - Lower Unc (pc),PARSEC
+right_ascension,Right Ascension,Gaia DR3 Stellar Parameters,Right Ascension (deg),DEG
+right_ascension_err,Right Ascension - Error,Gaia DR3 Stellar Parameters,Right Ascension - Error (deg),DEG
+declination,Declinaison,Gaia DR3 Stellar Parameters,Declinaison (deg),DEG
+declination_err,Declinaison - Error,Gaia DR3 Stellar Parameters,Declinaison - Error (deg),DEG
+parallax,Parallax,Gaia DR3 Stellar Parameters,Parallax (mas),MARCSEC
+parallax_err,Parallax Error,Gaia DR3 Stellar Parameters,Parallax Error (mas),MARCSEC
+radial_velocity,Radial Velocity,Gaia DR3 Stellar Parameters,Radial Velocity (km/s),KMPS
+radial_velocity_err,Radial Velocity - Error,Gaia DR3 Stellar Parameters,Radial Velocity - Error (km/s),KMPS
+teff_gaia_dr3,Teff (Gaia DR3),Gaia DR3 Stellar Parameters,Teff (K) (Gaia DR3),KELVIN
+teff_gaia_dr3_upper,Teff - Upper Unc (Gaia DR3),Gaia DR3 Stellar Parameters,Teff - Upper Unc (K) (Gaia DR3),KELVIN
+teff_gaia_dr3_lower,Teff - Lower Unc (Gaia DR3),Gaia DR3 Stellar Parameters,Teff - Lower Unc (K) (Gaia DR3),KELVIN
+feh_gaia_dr3,(Fe/H) (Gaia DR3),Gaia DR3 Stellar Parameters,(Fe/H) (dex) (Gaia DR3),DEX
+feh_gaia_dr3_upper,(Fe/H) - Upper Unc (Gaia DR3),Gaia DR3 Stellar Parameters,(Fe/H) - Upper Unc (dex) (Gaia DR3),DEX
+feh_gaia_dr3_lower,(Fe/H) - Lower Unc (Gaia DR3),Gaia DR3 Stellar Parameters,(Fe/H) - Lower Unc (dex) (Gaia DR3),DEX
+stellar_luminosity_gaia_dr3,Stellar Luminosity (Gaia DR3),Gaia DR3 Stellar Parameters,Stellar Luminosity (log(Lsun)) (Gaia DR3),log(Lsun)
+stellar_luminosity_gaia_dr3_upper,Stellar Luminosity - Upper Unc (Gaia DR3),Gaia DR3 Stellar Parameters,Stellar Luminosity - Upper Unc (log(Lsun)) (Gaia DR3),log(Lsun)
+stellar_luminosity_gaia_dr3_lower,Stellar Luminosity - Lower Unc (Gaia DR3),Gaia DR3 Stellar Parameters,Stellar Luminosity - Lower Unc (log(Lsun)) (Gaia DR3),log(Lsun)
+logg_gaia_dr3,log(g) (Gaia DR3),Gaia DR3 Stellar Parameters,log(g) (log(cm/s²)) (Gaia DR3),log(cm/s²)
+logg_gaia_dr3_upper,log(g) - Upper Unc (Gaia DR3),Gaia DR3 Stellar Parameters,log(g) - Upper Unc (log(cm/s²)) (Gaia DR3),log(cm/s²)
+logg_gaia_dr3_lower,log(g) - Lower Unc (Gaia DR3),Gaia DR3 Stellar Parameters,log(g) - Lower Unc (log(cm/s²)) (Gaia DR3),log(cm/s²)
+stellar_age_gaia_dr3,Stellar Age (Gaia DR3),Gaia DR3 Stellar Parameters,Stellar Age (Gyr) (Gaia DR3),GYEAR
+stellar_age_gaia_dr3_upper,Stellar Age - Upper Unc (Gaia DR3),Gaia DR3 Stellar Parameters,Stellar Age - Upper Unc (Gyr) (Gaia DR3),GYEAR
+stellar_age_gaia_dr3_lower,Stellar Age - Lower Unc (Gaia DR3),Gaia DR3 Stellar Parameters,Stellar Age - Lower Unc (Gyr) (Gaia DR3),GYEAR
+expected_rv_semi_amplitude,Expected Radial Velocity Semi-Amplitude - Computation,Physical Properties Computation,Expected Radial Velocity Semi-Amplitude (m/s) - Computation,MPS
+planet_density,Planet Density - Computation,Physical Properties Computation,Planet Density (g/cm**3) - Computation,g/cm**3
+planet_density_upper,Planet Density - Upper Unc - Computation,Physical Properties Computation,Planet Density - Upper Unc (g/cm**3) - Computation,g/cm**3
+planet_density_lower,Planet Density - Lower Unc - Computation,Physical Properties Computation,Planet Density - Lower Unc (g/cm**3) - Computation,g/cm**3
+insolation_flux_computed,Insolation Flux - Computation,Physical Properties Computation,Insolation Flux (Earth Flux) - Computation,Earth Flux
+insolation_flux_computed_upper,Insolation Flux - Upper Unc - Computation,Physical Properties Computation,Insolation Flux - Upper Unc (Earth Flux) - Computation,Earth Flux
+insolation_flux_computed_lower,Insolation Flux - Lower Unc - Computation,Physical Properties Computation,Insolation Flux - Lower Unc (Earth Flux) - Computation,Earth Flux
+equilibrium_temp_computed,Equilibrium Temperature - Computation,Physical Properties Computation,Equilibrium Temperature (K) - Computation,KELVIN
+equilibrium_temp_computed_upper,Equilibrium Temperature - Upper Unc - Computation,Physical Properties Computation,Equilibrium Temperature - Upper Unc (K) - Computation,KELVIN
+equilibrium_temp_computed_lower,Equilibrium Temperature - Lower Unc - Computation,Physical Properties Computation,Equilibrium Temperature - Lower Unc (K) - Computation,KELVIN
+transmission_spectroscopy_metric,Transmission Spectroscopy Metric (TSM) - Computation,Physical Properties Computation,Transmission Spectroscopy Metric (TSM) - Computation,-
+emission_spectroscopy_metric,Emission Spectroscopy Metric (ESM) - Computation,Physical Properties Computation,Emission Spectroscopy Metric (ESM) - Computation,-
+binary_projected_separation,Binary Projected Separation,Stellar Companion Parameters,Binary projected separation as given by EB21 catalog,AU
+binary_angular_seperation_computed,Binary Angular Separation,Stellar Companion Parameters,Binary angular separation computed as the ratio of projected separation and distance,ARCSEC
+companion_gaia_dr3_id,Companion Gaia DR3 ID,Stellar Companion Parameters,Stellar Companion Gaia DR3 ID,-
+companion_g_mag,Companion Gmag,Stellar Companion Parameters,Stellar companion Gaia magnitude as given in Gaia DR3 Catalog,-
+companion_gmag_host,Companion Gmag - Host Gmag,Stellar Companion Parameters,"Difference between the Gaia magnitude of the stellar companion and the Gaia magnitude of the host (if positive : the host is the primary star, if negative : the host is the secondary star )",-
+companion_gbp_grp,Companion BP- RP color,Stellar Companion Parameters,Stellar companion BP-RP color as given by Gaia DR3 Catalog,-
+companion_teff_gaia_dr3,Companion Teff ( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion Effective Temperature ( Gaia DR3 ),KELVIN
+companion_teff_gaia_dr3_upper,Companion Teff - Upper Unc (Gaia DR3),Stellar Companion Parameters,Stellar Companion Effective Temperature upper uncertainty ( Gaia DR3 ),KELVIN
+companion_teff_gaia_dr3_lower,Companion Teff - Lower Unc (Gaia DR3),Stellar Companion Parameters,Stellar Companion Effective Temperature lower uncertainty ( Gaia DR3 ),KELVIN
+companion_feh_gaia_dr3,Companion Fe/H( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion metallicity ( Gaia DR3 ),dex
+companion_feh_gaia_dr3_upper,Companion upper Fe/H( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion metallicity upper uncertainty ( Gaia DR3 ),dex
+companion_feh_gaia_dr3_lower,Companion lower Fe/H( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion metallicity lower uncertainty ( Gaia DR3 ),dex
+companion_stellar_luminosity_gaia_dr3,Companion Luminosity ( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion Luminosity ( Gaia DR3 ),log(Lsun)
+companion_stellar_luminosity_gaia_dr3_upper,Companion Luminosity ( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion Luminosity upper uncertainty ( Gaia DR3 ),log(Lsun)
+companion_stellar_luminosity_gaia_dr3_lower,Companion Luminosity ( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion Luminosity lower uncertainty ( Gaia DR3 ),log(Lsun)
+companion_logg_gaia_dr3,Companion log(g) ( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion  Surface Gravity log(g) ( Gaia DR3 ),log(cm/s²)
+companion_logg_gaia_dr3_upper,Companion log(g) ( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion log(g) upper uncertainty ( Gaia DR3 ),log(cm/s²)
+companion_logg_gaia_dr3_lower,Companion log(g) ( Gaia DR3 ),Stellar Companion Parameters,Stellar Companion log(g) lower uncertainty ( Gaia DR3 ),log(cm/s²)
+number_stellar_companion,Number of stellar companions,Stellar Companion Parameters,Number of stellar companions,-

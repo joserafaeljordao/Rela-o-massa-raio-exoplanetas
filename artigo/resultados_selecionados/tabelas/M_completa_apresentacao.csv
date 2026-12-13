@@ -1,0 +1,13 @@
+Modelo,Família,Resposta,Estrutura da média,Ligação da média,Estrutura da dispersão,p,logLik,AIC,BIC
+M01,Normal,M,Linear em R,Identidade,DP constante,4,"-7190,42","14388,84","14408,28"
+M02,Normal,Y,Linear em X,Identidade,DP constante,4,"-5391,58","10791,15","10810,59"
+M05,Normal,Y,Linear em X,Identidade,Log DP linear em X,5,"-5317,01","10644,02","10668,31"
+M06,Normal,Y,Spline: 2 nós,Identidade,DP constante,6,"-5344,58","10701,15","10730,31"
+M07,Normal,Y,Spline: 2 nós,Identidade,Log DP linear em X,7,"-5297,39","10608,78","10642,79"
+M08,Normal,Y,Spline: 3 nós,Identidade,DP constante,7,"-5326,42","10666,84","10700,86"
+M09,Normal,Y,Spline: 3 nós,Identidade,Log DP linear em X,8,"-5251,59","10519,18","10558,06"
+M10,t de Student,Y,Spline: 3 nós,Identidade,Log escala linear em X,9,"-5240,72","10499,45","10543,19"
+M11,Normal assimétrica,Y,Spline: 3 nós,Identidade,Log DP linear em X,9,"-5223,56","10465,12","10508,86"
+M12,t assimétrica,Y,Spline: 3 nós,Identidade,Log DP linear em X,10,"-5220,51","10461,03","10509,63"
+M13,t assimétrica,Y,Spline: 3 nós,Identidade,Log DP spline: 3 nós,13,"-5205,13","10436,27","10499,44"
+M14,t assimétrica,Y,Spline: 4 nós,Identidade,Log DP spline: 3 nós,14,"-5169,22","10366,43","10434,47"

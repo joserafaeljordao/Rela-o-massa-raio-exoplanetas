@@ -1,0 +1,48 @@
+\section{Technical supplement for M12}
+\label{sec:complemento_tecnico}
+
+\subsection{Coefficients and estimation scales}
+
+Table~\ref{tab:coeficientes_tecnicos} reports coefficients and CIs for the selected model. The spline basis functions jointly determine the fitted curves. Individual coefficients cannot be interpreted as a constant change in mass per unit of radius.
+
+The mean spline has four interior knots at radii of $2.597$, $9.330$, $12.037$, and $14.235\,R_\oplus$, and five basis functions $B_k$. The dispersion spline has three interior knots at $3.040$, $11.209$, and $13.597\,R_\oplus$. The $U_r$ terms represent its curvature after separating the linear component. Both splines were constructed on the $X$ scale, with boundary knots at the observed extremes, $0.695$ and $22.261\,R_\oplus$. Knot positions followed the quantile rule used in R.
+
+The skewness parameter was $\widehat\alpha=2.03$ (95\% CI $1.19$--$2.86$), and the degrees of freedom were $\widehat\nu=13.29$ (95\% CI $5.03$--$44.05$). The between-star variance on the $Y$ scale was $0.01238$, corresponding to the standard deviation $\widehat\tau=0.111$ reported in the main text.
+
+\input{tables/coeficientes_tecnicos_M14}
+
+\subsection{Residual standard deviation of log mass}
+
+The residual standard deviation of $Y=\log_{10}(M/M_\oplus)$ was $0.085$ (95\% CI $0.056$--$0.129$) at $1\,R_\oplus$, $0.252$ ($0.215$--$0.295$) at $5\,R_\oplus$, and $0.386$ ($0.343$--$0.435$) at $10\,R_\oplus$, decreasing to $0.208$ ($0.150$--$0.288$) at $20\,R_\oplus$. The residual variance at $10\,R_\oplus$ was $2.35$ times that at $5\,R_\oplus$ (95\% CI $1.81$--$3.05$). At $20\,R_\oplus$, it was $0.290$ times that at $10\,R_\oplus$ ($0.147$--$0.573$).
+
+These measures refer to log mass conditional on the host-star effect. The LRT for including the dispersion spline assessed terms of $\ln\sigma(x)$. The skew-$t$ model for log mass implies that mass on the original scale lacks a finite mean and variance, yet has well-defined quantiles. The parameter $\sigma$ remains the residual standard deviation of $Y$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/A01_DP_log_M14.png}
+\caption{Residual standard deviation of $\log_{10}(M/M_\oplus)$ for M12 with a pointwise 95\% CI. The curve describes residual dispersion on the logarithmic scale.}
+\label{fig:DP_tecnico_M14}
+\end{figure}
+\FloatBarrier
+
+\subsection{Confidence intervals for marginal quantiles}
+\label{sec:IC_quantis_M14}
+
+Table~\ref{tab:IC_quantis_M14} and Figure~\ref{fig:IC_quantis_M14} show the 95\% CIs for $Q_{10}$, $Q_{50}$, and $Q_{90}$ for the same M12 fit. We obtained each quantile's gradient by implicit differentiation of the marginal CDF and propagated the joint covariance of all 14 parameters using the delta method. We checked the derivatives by perturbing the parameters and reinverting the CDF at a different quadrature order. The $Q_{50}$ CIs reproduced the median CIs from the main analysis.
+
+Each band shows the precision of a quantile estimate at each radius, conditional on the choice of M12. The next section details the CIs for $Q_{90}/Q_{10}$ and the contrasts reported in Section~\ref{sec:largura_relativa}.
+
+\input{tables/IC95_quantis_M14}
+
+\subsection{Uncertainty and contrasts for the quantile ratio}
+\label{sec:IC_razao_quantis}
+
+We applied the delta method to $D(R)=\log_{10}F(R)=q_{0.9}(R)-q_{0.1}(R)$, where $q_p$ is the quantile of log mass. For the contrasts, we used $D(R_b)-D(R_a)$. The gradients of these differences and the M12 covariance matrix account for covariance across quantiles and radii. We back-transformed the CI limits using $10^x$. A contrast ratio of one indicates equality.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{figures/A02_IC95_quantis_marginais_M14.png}
+\caption{Marginal mass quantiles with pointwise 95\% CIs. Panels A, B, and C show $Q_{10}$, $Q_{50}$ (the median), and $Q_{90}$, respectively. Each panel shows a quantile and its own multivariate delta-method CI. The panels share the same logarithmic scales in Earth units. The bands describe uncertainty in the estimated quantiles.}
+\label{fig:IC_quantis_M14}
+\end{figure}
+\FloatBarrier
